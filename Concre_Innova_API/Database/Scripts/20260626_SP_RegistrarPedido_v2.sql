@@ -1,219 +1,194 @@
--- Script para registrar pedidos
--- Fecha: 2026-06-26 (Actualizado)
--- Descripción: Crea el Stored Procedure para registrar pedidos con IdUsuario
--- Cambios: Usa IdUsuario en lugar de IdCliente, crea cliente automáticamente si no existe
+-- Script para registrar pedidos.
+-- Fecha: 2026-06-26
+-- Actualizado: 2026-07-23
+-- Descripcion: crea/actualiza SP_RegistrarPedido usando el esquema actual de ConcreInnovaDB.
 
--- =============================================
--- Stored Procedure SP_RegistrarPedido
--- =============================================
 CREATE OR ALTER PROCEDURE SP_RegistrarPedido
 (
-	@IdUsuario INT,
-	@DireccionEntrega VARCHAR(255),
-	@MetodoPago VARCHAR(50),
-	@Carrito TVP_Carrito READONLY
+    @IdUsuario INT,
+    @DireccionEntrega VARCHAR(255),
+    @MetodoPago VARCHAR(50),
+    @Carrito TVP_Carrito READONLY
 )
 AS
 BEGIN
-	SET NOCOUNT ON;
-	SET XACT_ABORT ON;
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
 
-	DECLARE @IdCliente INT;
-	DECLARE @IdPedido INT;
-	DECLARE @Total DECIMAL(10,2);
+    DECLARE @IdCliente INT;
+    DECLARE @IdPedido INT;
+    DECLARE @Total DECIMAL(10,2);
 
-	BEGIN TRY
+    BEGIN TRY
+        BEGIN TRANSACTION;
 
-		BEGIN TRANSACTION;
+        IF NOT EXISTS
+        (
+            SELECT 1
+            FROM Usuarios
+            WHERE IdUsuario = @IdUsuario
+              AND Estado = 'Activo'
+        )
+        BEGIN
+            RAISERROR('USUARIO_NO_EXISTE', 16, 1);
+        END
 
-		----------------------------------------
-		-- Validar que exista el usuario
-		----------------------------------------
-		IF NOT EXISTS
-		(
-			SELECT 1
-			FROM Usuarios
-			WHERE IdUsuario = @IdUsuario
-			  AND Estado = 'Activo'
-		)
-		BEGIN
-			RAISERROR('USUARIO_NO_EXISTE',16,1);
-		END
+        IF NOT EXISTS (SELECT 1 FROM @Carrito)
+        BEGIN
+            RAISERROR('CARRITO_VACIO', 16, 1);
+        END
 
-		----------------------------------------
-		-- Buscar el cliente
-		----------------------------------------
-		SELECT @IdCliente = IdCliente
-		FROM Clientes
-		WHERE IdUsuario = @IdUsuario;
+        SELECT TOP (1)
+            @IdCliente = C.IdCliente
+        FROM Clientes C
+        WHERE C.IdUsuario = @IdUsuario
+          AND ISNULL(C.Estado, 'Activo') = 'Activo'
+        ORDER BY C.IdCliente DESC;
 
-		----------------------------------------
-		-- Si no existe, crearlo automáticamente
-		----------------------------------------
-		IF @IdCliente IS NULL
-		BEGIN
-			INSERT INTO Clientes
-			(
-				IdUsuario,
-				Nombre,
-				Apellido,
-				Correo,
-				Telefono,
-				Direccion
-			)
-			SELECT
-				IdUsuario,
-				Nombre,
-				Apellido,
-				Correo,
-				Telefono,
-				@DireccionEntrega
-			FROM Usuarios
-			WHERE IdUsuario = @IdUsuario;
+        IF @IdCliente IS NULL
+        BEGIN
+            INSERT INTO Clientes
+            (
+                IdUsuario,
+                Nombre,
+                Apellido,
+                Correo,
+                Telefono,
+                Direccion,
+                Estado,
+                FechaRegistro
+            )
+            SELECT
+                IdUsuario,
+                Nombre,
+                Apellido,
+                Correo,
+                Telefono,
+                @DireccionEntrega,
+                'Activo',
+                GETDATE()
+            FROM Usuarios
+            WHERE IdUsuario = @IdUsuario;
 
-			SET @IdCliente = SCOPE_IDENTITY();
-		END
+            SET @IdCliente = CONVERT(INT, SCOPE_IDENTITY());
+        END
 
-		----------------------------------------
-		-- Validar Stock nuevamente
-		----------------------------------------
-		IF EXISTS
-		(
-			SELECT 1
-			FROM @Carrito C
-			INNER JOIN Productos P
-				ON P.IdProducto = C.IdProducto
-			WHERE
-				P.Stock < C.Cantidad
-				OR P.Estado <> 'Activo'
-		)
-		BEGIN
-			RAISERROR('STOCK_INSUFICIENTE',16,1);
-		END
+        IF EXISTS
+        (
+            SELECT 1
+            FROM @Carrito C
+            LEFT JOIN Productos P
+                ON P.IdProducto = C.IdProducto
+            WHERE
+                P.IdProducto IS NULL
+                OR C.Cantidad <= 0
+                OR ISNULL(P.Stock, 0) < C.Cantidad
+                OR ISNULL(P.Estado, 'Activo') <> 'Activo'
+        )
+        BEGIN
+            RAISERROR('STOCK_INSUFICIENTE', 16, 1);
+        END
 
-		----------------------------------------
-		-- Calcular Total
-		----------------------------------------
-		SELECT
-			@Total = SUM(P.Precio * C.Cantidad)
-		FROM @Carrito C
-		INNER JOIN Productos P
-			ON P.IdProducto = C.IdProducto;
+        SELECT
+            @Total = SUM(P.Precio * C.Cantidad)
+        FROM @Carrito C
+        INNER JOIN Productos P
+            ON P.IdProducto = C.IdProducto;
 
-		----------------------------------------
-		-- Registrar Pedido
-		----------------------------------------
-		INSERT INTO Pedidos
-		(
-			IdCliente,
-			DireccionEntrega,
-			Total
-		)
-		VALUES
-		(
-			@IdCliente,
-			@DireccionEntrega,
-			@Total
-		);
+        INSERT INTO Pedidos
+        (
+            IdCliente,
+            FechaPedido,
+            Estado,
+            DireccionEntrega,
+            Total
+        )
+        VALUES
+        (
+            @IdCliente,
+            GETDATE(),
+            'Pendiente',
+            @DireccionEntrega,
+            @Total
+        );
 
-		SET @IdPedido = SCOPE_IDENTITY();
+        SET @IdPedido = CONVERT(INT, SCOPE_IDENTITY());
 
-		----------------------------------------
-		-- Registrar Detalle
-		----------------------------------------
-		INSERT INTO DetallePedido
-		(
-			IdPedido,
-			IdProducto,
-			Cantidad,
-			PrecioUnitario,
-			Subtotal
-		)
-		SELECT
-			@IdPedido,
-			C.IdProducto,
-			C.Cantidad,
-			P.Precio,
-			P.Precio * C.Cantidad
-		FROM @Carrito C
-		INNER JOIN Productos P
-			ON P.IdProducto = C.IdProducto;
+        INSERT INTO DetallePedido
+        (
+            IdPedido,
+            IdProducto,
+            Cantidad,
+            PrecioUnitario,
+            Subtotal
+        )
+        SELECT
+            @IdPedido,
+            C.IdProducto,
+            C.Cantidad,
+            P.Precio,
+            P.Precio * C.Cantidad
+        FROM @Carrito C
+        INNER JOIN Productos P
+            ON P.IdProducto = C.IdProducto;
 
-		----------------------------------------
-		-- Actualizar Stock
-		----------------------------------------
-		UPDATE P
-		SET
-			P.Stock = P.Stock - C.Cantidad
-		FROM Productos P
-		INNER JOIN @Carrito C
-			ON P.IdProducto = C.IdProducto;
+        UPDATE P
+        SET P.Stock = P.Stock - C.Cantidad
+        FROM Productos P
+        INNER JOIN @Carrito C
+            ON P.IdProducto = C.IdProducto;
 
-		----------------------------------------
-		-- Registrar Venta
-		----------------------------------------
-		INSERT INTO Ventas
-		(
-			IdPedido,
-			MetodoPago,
-			EstadoPago,
-			Total
-		)
-		VALUES
-		(
-			@IdPedido,
-			@MetodoPago,
-			'Pendiente',
-			@Total
-		);
+        INSERT INTO Ventas
+        (
+            IdPedido,
+            FechaVenta,
+            MetodoPago,
+            EstadoPago,
+            Total
+        )
+        VALUES
+        (
+            @IdPedido,
+            GETDATE(),
+            @MetodoPago,
+            'Pendiente',
+            @Total
+        );
 
-		----------------------------------------
-		-- Registrar Bitácora
-		----------------------------------------
-		INSERT INTO Bitacora
-		(
-			IdUsuario,
-			TablaAfectada,
-			Operacion,
-			Descripcion
-		)
-		VALUES
-		(
-			@IdUsuario,
-			'Pedidos',
-			'INSERT',
-			CONCAT(
-				'Pedido #', @IdPedido,
-				' creado correctamente. Cliente: ', @IdCliente,
-				'. Total: ₡', FORMAT(@Total,'N2'),
-				'. Inventario actualizado y venta registrada.'
-			)
-		);
+        INSERT INTO Bitacora
+        (
+            IdUsuario,
+            TablaAfectada,
+            Operacion,
+            Descripcion,
+            FechaHora
+        )
+        VALUES
+        (
+            @IdUsuario,
+            'Pedidos',
+            'INSERT',
+            CONCAT('Pedido #', @IdPedido, ' creado. Cliente: ', @IdCliente, '. Metodo de pago: ', @MetodoPago, '.'),
+            GETDATE()
+        );
 
-		COMMIT TRANSACTION;
+        COMMIT TRANSACTION;
 
-		-- Retornar resultado exitoso
-		SELECT
-			1 AS Exitoso,
-			'PEDIDO_REGISTRADO' AS Mensaje,
-			@IdPedido AS IdPedido,
-			@IdCliente AS IdCliente,
-			@Total AS Total;
+        SELECT
+            1 AS Exitoso,
+            'PEDIDO_REGISTRADO' AS Mensaje,
+            @IdPedido AS IdPedido,
+            @IdCliente AS IdCliente,
+            @Total AS Total;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0
+            ROLLBACK TRANSACTION;
 
-	END TRY
-
-	BEGIN CATCH
-
-		IF @@TRANCOUNT > 0
-			ROLLBACK TRANSACTION;
-
-		-- Retornar resultado fallido
-		SELECT
-			0 AS Exitoso,
-			ERROR_MESSAGE() AS Mensaje;
-
-	END CATCH
-
+        SELECT
+            0 AS Exitoso,
+            ERROR_MESSAGE() AS Mensaje;
+    END CATCH
 END;
 GO
 
