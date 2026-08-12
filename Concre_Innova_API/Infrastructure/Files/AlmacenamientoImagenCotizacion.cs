@@ -6,17 +6,13 @@ namespace Concre_Innova_API.Infrastructure.Files
 {
     public class AlmacenamientoImagenCotizacion : IAlmacenamientoImagenCotizacion
     {
-        private readonly string _wwwRootPath;
-        private readonly string _cotizacionesRootPath;
+        private const string CarpetaModulo = "cotizaciones";
+
+        private readonly AlmacenamientoImagenesEnDisco _almacenamiento;
 
         public AlmacenamientoImagenCotizacion(IWebHostEnvironment environment)
         {
-            _wwwRootPath = environment.WebRootPath ??
-                Path.Combine(environment.ContentRootPath, "wwwroot");
-            _cotizacionesRootPath = Path.Combine(
-                _wwwRootPath,
-                "images",
-                "cotizaciones");
+            _almacenamiento = new AlmacenamientoImagenesEnDisco(environment, CarpetaModulo);
         }
 
         public async Task<CotizacionImagenAlmacenada> GuardarAsync(
@@ -25,22 +21,15 @@ namespace Concre_Innova_API.Infrastructure.Files
             string extension,
             CancellationToken cancellationToken)
         {
-            var userDirectory = Path.Combine(
-                _cotizacionesRootPath,
-                idUsuario.ToString());
-            Directory.CreateDirectory(userDirectory);
-
-            var fileName = $"{Guid.NewGuid():N}{extension}";
-            var physicalPath = Path.Combine(userDirectory, fileName);
-            await File.WriteAllBytesAsync(
-                physicalPath,
+            var rutaArchivo = await _almacenamiento.GuardarAsync(
+                idUsuario,
                 imagen.Contenido,
+                extension,
                 cancellationToken);
 
             return new CotizacionImagenAlmacenada
             {
-                RutaArchivo =
-                    $"images/cotizaciones/{idUsuario}/{fileName}",
+                RutaArchivo = rutaArchivo,
                 NombreOriginal = Path.GetFileName(imagen.NombreOriginal),
                 TipoContenido = imagen.TipoContenido,
                 TamanoBytes = imagen.Contenido.LongLength
@@ -51,32 +40,7 @@ namespace Concre_Innova_API.Infrastructure.Files
             IEnumerable<string> rutasRelativas,
             CancellationToken cancellationToken)
         {
-            foreach (var rutaRelativa in rutasRelativas)
-            {
-                cancellationToken.ThrowIfCancellationRequested();
-
-                var normalizedRelativePath = rutaRelativa
-                    .Replace('/', Path.DirectorySeparatorChar)
-                    .TrimStart(Path.DirectorySeparatorChar);
-                var physicalPath = Path.GetFullPath(
-                    Path.Combine(_wwwRootPath, normalizedRelativePath));
-                var allowedRoot = Path.GetFullPath(_cotizacionesRootPath) +
-                    Path.DirectorySeparatorChar;
-
-                if (!physicalPath.StartsWith(
-                        allowedRoot,
-                        StringComparison.OrdinalIgnoreCase))
-                {
-                    continue;
-                }
-
-                if (File.Exists(physicalPath))
-                {
-                    File.Delete(physicalPath);
-                }
-            }
-
-            return Task.CompletedTask;
+            return _almacenamiento.EliminarAsync(rutasRelativas, cancellationToken);
         }
     }
 }
