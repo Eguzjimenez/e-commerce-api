@@ -211,9 +211,9 @@ namespace Concre_Innova_API.Controllers
                         userContext,
                         "Categorias",
                         "SUCCESS",
-                        $"Categoría ID: {idCategoria} desactivada exitosamente.");
+                        $"Categoría ID: {idCategoria} eliminada definitivamente.");
 
-                    return Ok(result);
+                    return StatusCode(result.CodigoHttp ?? StatusCodes.Status200OK, result);
                 }
 
                 await _auditService.RecordAsync(
@@ -222,7 +222,7 @@ namespace Concre_Innova_API.Controllers
                     "FAILED",
                     $"Error al eliminar categoría ID: {idCategoria}. {result.Mensaje}");
 
-                return BadRequest(result);
+                return StatusCode(result.CodigoHttp ?? StatusCodes.Status400BadRequest, result);
             }
             catch (Exception ex)
             {
