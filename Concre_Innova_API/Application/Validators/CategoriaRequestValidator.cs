@@ -24,6 +24,10 @@ namespace Concre_Innova_API.Application.Validators
             if (string.IsNullOrWhiteSpace(request.Estado))
                 return "El estado de la categoría es requerido.";
 
+            if (!request.Estado.Equals("Activo", StringComparison.OrdinalIgnoreCase) &&
+                !request.Estado.Equals("Inactivo", StringComparison.OrdinalIgnoreCase))
+                return "El estado de la categoría debe ser Activo o Inactivo.";
+
             return ValidateCategoryFields(request.NombreCategoria, request.Descripcion);
         }
 

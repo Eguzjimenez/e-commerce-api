@@ -431,35 +431,25 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Catalogo
         public async Task<CategoriaOperacionResponseDto> EliminarCategoriaAsync(int idCategoria)
         {
             await using var conn = _connectionFactory.CreateConnection();
-            await using var cmd = new SqlCommand(
-                """
-                UPDATE Categorias
-                SET Estado = 'Inactivo'
-                WHERE IdCategoria = @IdCategoria;
-                """,
-                conn)
+            await using var cmd = new SqlCommand("sp_EliminarCategoria", conn)
             {
-                CommandType = CommandType.Text
+                CommandType = CommandType.StoredProcedure
             };
 
             cmd.Parameters.Add("@IdCategoria", SqlDbType.Int).Value = idCategoria;
 
             await conn.OpenAsync();
-            var affectedRows = await cmd.ExecuteNonQueryAsync();
-
-            if (affectedRows == 0)
+            await using var reader = await cmd.ExecuteReaderAsync();
+            if (!await reader.ReadAsync())
             {
-                return new CategoriaOperacionResponseDto
-                {
-                    Codigo = 0,
-                    Mensaje = "Categoría no encontrada."
-                };
+                throw new InvalidOperationException("El procedimiento sp_EliminarCategoria no devolvió un resultado.");
             }
 
             return new CategoriaOperacionResponseDto
             {
-                Codigo = 1,
-                Mensaje = "Categoría eliminada exitosamente.",
+                Codigo = GetBoolean(reader, "Exito") ? 1 : 0,
+                CodigoHttp = GetInt32(reader, "CodigoHttp"),
+                Mensaje = GetString(reader, "Mensaje"),
                 IdCategoria = idCategoria
             };
         }
@@ -1312,6 +1302,12 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Catalogo
         {
             var ordinal = reader.GetOrdinal(columnName);
             return reader.IsDBNull(ordinal) ? null : reader.GetInt32(ordinal);
+        }
+
+        private static bool GetBoolean(SqlDataReader reader, string columnName)
+        {
+            var ordinal = reader.GetOrdinal(columnName);
+            return !reader.IsDBNull(ordinal) && reader.GetBoolean(ordinal);
         }
 
         private static decimal GetDecimal(SqlDataReader reader, string columnName)
