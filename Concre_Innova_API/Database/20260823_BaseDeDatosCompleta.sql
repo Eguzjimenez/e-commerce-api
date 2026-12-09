@@ -4452,7 +4452,7 @@ BEGIN
 
 		SELECT
 			1 AS Codigo,
-			'InformaciÃ³n del usuario actualizada correctamente.' AS Mensaje,
+			N'Información del usuario actualizada correctamente.' AS Mensaje,
 			@IdUsuario AS IdUsuario;
 
 
