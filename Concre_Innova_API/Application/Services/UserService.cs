@@ -129,9 +129,12 @@ namespace Concre_Innova_API.Application.Services
             return _userRepository.UpdateUserAsync(user);
         }
 
-        public Task<UpdateUserInfoResponseDto> UpdateUserInfoAsync(UpdateUserInfoRequest request)
+        public async Task<UpdateUserInfoResponseDto> UpdateUserInfoAsync(UpdateUserInfoRequest request)
         {
-            return _userRepository.UpdateUserInfoAsync(request);
+            var result = await _userRepository.UpdateUserInfoAsync(request);
+            if (result.Codigo == 1)
+                result.Mensaje = "Información del usuario actualizada correctamente.";
+            return result;
         }
 
         public Task<User> DeactivateUserAsync(int idUsuario)
