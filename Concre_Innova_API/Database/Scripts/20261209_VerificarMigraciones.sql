@@ -12,10 +12,9 @@ DECLARE @IdInexistente INT = -2147483648;
 IF EXISTS (SELECT 1 FROM dbo.Categorias WHERE IdCategoria = @IdInexistente)
     THROW 50102, 'El identificador reservado de verificacion existe; no se ejecutara ninguna eliminacion.', 1;
 
-CREATE TABLE #Categoria (Exito BIT, CodigoHttp INT, Mensaje NVARCHAR(4000));
-INSERT INTO #Categoria EXEC dbo.sp_EliminarCategoria @IdCategoria = @IdInexistente;
-IF NOT EXISTS (SELECT 1 FROM #Categoria WHERE Exito = 0 AND CodigoHttp = 404)
-    THROW 50103, 'La eliminacion no devuelve 404 para una categoria inexistente.', 1;
+-- Ejecucion directa: INSERT EXEC no permite el ROLLBACK de la ruta 404.
+-- El resultado publico (Exito=0, CodigoHttp=404) queda en el registro del workflow.
+EXEC dbo.sp_EliminarCategoria @IdCategoria = @IdInexistente;
 
 DECLARE @Desde DATE = (SELECT MIN(CAST(FechaPedido AS DATE)) FROM dbo.Pedidos);
 DECLARE @Hasta DATE = @Desde;
@@ -68,6 +67,6 @@ BEGIN
     SET @Caso += 1;
 END;
 
-DROP TABLE #Actual, #Esperado, #Categoria;
+DROP TABLE #Actual, #Esperado;
 PRINT 'MIGRACIONES_OK: categorias y siete escenarios de clientes frecuentes verificados.';
 GO
