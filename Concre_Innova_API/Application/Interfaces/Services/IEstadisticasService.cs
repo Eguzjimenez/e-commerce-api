@@ -6,7 +6,8 @@ namespace Concre_Innova_API.Application.Interfaces.Services
     {
         Task<EstadisticasResumenResponseDto> ObtenerResumenAsync();
         Task<EstadisticasDashboardResponseDto> ObtenerDashboardAsync();
-        Task<IEnumerable<ClienteFrecuenteResponseDto>> ObtenerClientesFrecuentesAsync(int top);
+        Task<IEnumerable<ClienteFrecuenteResponseDto>> ObtenerClientesFrecuentesAsync(
+            int top, DateTime? fechaDesde = null, DateTime? fechaHasta = null, int? idCategoria = null);
         Task<IEnumerable<EstadisticaCategoriaResponseDto>> ObtenerPorCategoriaAsync();
         Task<IEnumerable<ProductoDestacadoResponseDto>> ObtenerProductosDestacadosAsync(int top);
     }
