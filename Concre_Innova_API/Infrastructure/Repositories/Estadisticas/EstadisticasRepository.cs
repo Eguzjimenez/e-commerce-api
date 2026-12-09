@@ -79,7 +79,8 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Estadisticas
             return dashboard;
         }
 
-        public async Task<IEnumerable<ClienteFrecuenteResponseDto>> ObtenerClientesFrecuentesAsync(int top)
+        public async Task<IEnumerable<ClienteFrecuenteResponseDto>> ObtenerClientesFrecuentesAsync(
+            int top, DateTime? fechaDesde = null, DateTime? fechaHasta = null, int? idCategoria = null)
         {
             var clientes = new List<ClienteFrecuenteResponseDto>();
 
@@ -90,6 +91,9 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Estadisticas
             };
 
             cmd.Parameters.Add("@Top", SqlDbType.Int).Value = top;
+            cmd.Parameters.Add("@FechaDesde", SqlDbType.Date).Value = (object?)fechaDesde?.Date ?? DBNull.Value;
+            cmd.Parameters.Add("@FechaHasta", SqlDbType.Date).Value = (object?)fechaHasta?.Date ?? DBNull.Value;
+            cmd.Parameters.Add("@IdCategoria", SqlDbType.Int).Value = (object?)idCategoria ?? DBNull.Value;
 
             await conn.OpenAsync();
 

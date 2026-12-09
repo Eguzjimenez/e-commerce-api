@@ -69,7 +69,11 @@ namespace Concre_Innova_API.Controllers
         }
 
         [HttpGet("clientes-frecuentes")]
-        public async Task<ActionResult> ObtenerClientesFrecuentes([FromQuery] int top = 10)
+        public async Task<ActionResult> ObtenerClientesFrecuentes(
+            [FromQuery] int top = 10,
+            [FromQuery] DateTime? fechaDesde = null,
+            [FromQuery] DateTime? fechaHasta = null,
+            [FromQuery] int? idCategoria = null)
         {
             var userContext = _requestUserContextService.GetCurrentUser(HttpContext);
             var denied = await RequirePermissionAsync(userContext, "ACCESS");
@@ -78,8 +82,13 @@ namespace Concre_Innova_API.Controllers
 
             try
             {
-                var clientes = await _estadisticasService.ObtenerClientesFrecuentesAsync(top);
+                var clientes = await _estadisticasService.ObtenerClientesFrecuentesAsync(
+                    top, fechaDesde, fechaHasta, idCategoria);
                 return Ok(clientes);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(new { message = ex.Message });
             }
             catch (Exception)
             {
