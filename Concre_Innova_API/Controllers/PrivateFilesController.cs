@@ -20,7 +20,7 @@ public class PrivateFilesController(IWebHostEnvironment environment,
     public async Task<IActionResult> Download(string module, int owner, string fileName)
     {
         if (module is not ("comprobantes" or "cotizaciones" or "visualizaciones") || owner <= 0 ||
-            !Regex.IsMatch(fileName, @"\A[a-fA-F0-9]{32}\.(jpg|jpeg|png|webp)\z", RegexOptions.CultureInvariant))
+            !Regex.IsMatch(fileName, @"\A[a-fA-F0-9]{32}\.(jpg|jpeg|png|webp|gif)\z", RegexOptions.CultureInvariant))
             return NotFound();
         var user = users.GetCurrentUser(HttpContext);
         if (!user.IsAuthenticated || !user.UserId.HasValue) return Unauthorized();
@@ -38,7 +38,7 @@ public class PrivateFilesController(IWebHostEnvironment environment,
         if (!System.IO.File.Exists(path)) return NotFound();
         Response.Headers.CacheControl = "no-store";
         Response.Headers.XContentTypeOptions = "nosniff";
-        var type = Path.GetExtension(fileName) switch { ".png" => "image/png", ".webp" => "image/webp", _ => "image/jpeg" };
+        var type = Path.GetExtension(fileName) switch { ".png" => "image/png", ".webp" => "image/webp", ".gif" => "image/gif", _ => "image/jpeg" };
         return PhysicalFile(path, type);
     }
 }

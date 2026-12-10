@@ -119,7 +119,11 @@ app.Use(async (context, next) =>
     await next();
 });
 app.UseWhen(context => !Concre_Innova_API.Controllers.PrivateFilesController.IsPrivatePath(context.Request.Path),
-    publicFiles => publicFiles.UseStaticFiles());
+    publicFiles => publicFiles.UseStaticFiles(new StaticFileOptions {
+        FileProvider = new Concre_Innova_API.Infrastructure.Files.PublicFilesProvider(
+            new Microsoft.Extensions.FileProviders.PhysicalFileProvider(
+                Path.Combine(app.Environment.ContentRootPath, "wwwroot")))
+    }));
 app.MapControllers();
 
 app.Run();
