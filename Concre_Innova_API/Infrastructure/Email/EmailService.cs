@@ -49,10 +49,12 @@ namespace Concre_Innova_API.Infrastructure.Email
                 Environment.NewLine +
                 "Si no solicitaste este cambio, puedes ignorar este correo.";
 
-            await SendEmailAsync(
+            var sent = await SendEmailAsync(
                 toEmail,
                 "Código de recuperación de contraseña",
                 body);
+            if (!sent)
+                throw new InvalidOperationException("No fue posible enviar el correo de recuperación mediante SMTP.");
         }
 
         public async Task SendPasswordResetNotificationAsync(string toEmail, DateTime changedAt)
@@ -140,11 +142,8 @@ namespace Concre_Innova_API.Infrastructure.Email
             if (string.IsNullOrWhiteSpace(_settings.Host) ||
                 string.IsNullOrWhiteSpace(_settings.SenderEmail))
             {
-                _logger.LogInformation(
-                    "Correo simulado para {Email}. Asunto: {Subject}",
-                    toEmail,
-                    subject);
-                return true;
+                _logger.LogError("El envío SMTP no está configurado: faltan Host o SenderEmail.");
+                return false;
             }
 
             for (var attempt = 1; attempt <= MaximoIntentosPorLimiteSmtp; attempt++)
@@ -207,10 +206,10 @@ namespace Concre_Innova_API.Infrastructure.Email
                     await Task.Delay(remainingDelay);
                 }
 
-                using var client = new SmtpClient();
+                using var client = new SmtpClient { Timeout = 30000 };
                 var socketOptions = _settings.UseSsl
                     ? SecureSocketOptions.SslOnConnect
-                    : SecureSocketOptions.StartTlsWhenAvailable;
+                    : SecureSocketOptions.StartTls;
 
                 await client.ConnectAsync(
                     _settings.Host!,
