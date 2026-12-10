@@ -1,3 +1,4 @@
+using Concre_Innova_API.Shared.Helpers;
 using Concre_Innova_API.Application.DTOs.Requests;
 using Concre_Innova_API.Application.DTOs.Responses;
 using Concre_Innova_API.Application.Interfaces.Repositories;
@@ -35,7 +36,7 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Users
             if (string.IsNullOrEmpty(user.Contrasena))
                 cmd.Parameters.AddWithValue("@Contrasena", DBNull.Value);
             else
-                cmd.Parameters.AddWithValue("@Contrasena", user.Contrasena);
+                cmd.Parameters.AddWithValue("@Contrasena", PasswordHashing.Hash(user.Contrasena));
 
             cmd.Parameters.AddWithValue("@Telefono", user.Telefono ?? string.Empty);
             cmd.Parameters.AddWithValue("@IdRol", user.IdRol ?? 0);
@@ -48,13 +49,13 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Users
                 if (await reader.ReadAsync())
                 {
                     result.Codigo = reader.GetInt32(reader.GetOrdinal("Codigo"));
-                    result.Mensaje = reader.GetString(reader.GetOrdinal("Mensaje"));
+                    result.Mensaje = result.Codigo < 0 ? "No fue posible completar la operación." : reader.GetString(reader.GetOrdinal("Mensaje"));
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 result.Codigo = -1;
-                result.Mensaje = ex.Message;
+                throw;
             }
 
             return result;
@@ -81,7 +82,7 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Users
             if (string.IsNullOrEmpty(request.Contrasena))
                 cmd.Parameters.AddWithValue("@Contrasena", DBNull.Value);
             else
-                cmd.Parameters.AddWithValue("@Contrasena", request.Contrasena);
+                cmd.Parameters.AddWithValue("@Contrasena", PasswordHashing.Hash(request.Contrasena));
 
             await conn.OpenAsync();
 
@@ -91,16 +92,16 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Users
                 if (await reader.ReadAsync())
                 {
                     result.Codigo = reader.GetInt32(reader.GetOrdinal("Codigo"));
-                    result.Mensaje = reader.GetString(reader.GetOrdinal("Mensaje"));
+                    result.Mensaje = result.Codigo < 0 ? "No fue posible completar la operación." : reader.GetString(reader.GetOrdinal("Mensaje"));
 
                     if (result.Codigo == 1 && !reader.IsDBNull(reader.GetOrdinal("IdUsuario")))
                         result.IdUsuario = reader.GetInt32(reader.GetOrdinal("IdUsuario"));
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 result.Codigo = -1;
-                result.Mensaje = ex.Message;
+                throw;
             }
 
             return result;
@@ -124,7 +125,7 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Users
             cmd.Parameters.Add("@Nombre", SqlDbType.VarChar, 100).Value = request.Nombre?.Trim() ?? string.Empty;
             cmd.Parameters.Add("@Apellido", SqlDbType.VarChar, 100).Value = request.Apellido?.Trim() ?? string.Empty;
             cmd.Parameters.Add("@Correo", SqlDbType.VarChar, 150).Value = request.Correo?.Trim() ?? string.Empty;
-            cmd.Parameters.Add("@Contrasena", SqlDbType.VarChar, 255).Value = request.Contrasena ?? string.Empty;
+            cmd.Parameters.Add("@Contrasena", SqlDbType.VarChar, 255).Value = PasswordHashing.Hash(request.Contrasena ?? string.Empty);
             cmd.Parameters.Add("@Telefono", SqlDbType.VarChar, 20).Value = request.Telefono?.Trim() ?? string.Empty;
             cmd.Parameters.Add("@Direccion", SqlDbType.VarChar, 255).Value = request.Direccion?.Trim() ?? string.Empty;
 
@@ -134,7 +135,7 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Users
             if (await reader.ReadAsync())
             {
                 result.Codigo = reader.GetInt32(reader.GetOrdinal("Codigo"));
-                result.Mensaje = reader.GetString(reader.GetOrdinal("Mensaje"));
+                result.Mensaje = result.Codigo < 0 ? "No fue posible completar la operación." : reader.GetString(reader.GetOrdinal("Mensaje"));
 
                 var ordinalUsuario = reader.GetOrdinal("IdUsuario");
                 if (result.Codigo == 1 && !reader.IsDBNull(ordinalUsuario))
@@ -157,7 +158,7 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Users
             cmd.Parameters.AddWithValue("@Nombre", user.Nombre ?? string.Empty);
             cmd.Parameters.AddWithValue("@Apellido", user.Apellido ?? string.Empty);
             cmd.Parameters.AddWithValue("@Correo", user.Correo ?? string.Empty);
-            cmd.Parameters.AddWithValue("@Contrasena", user.Contrasena ?? string.Empty);
+            cmd.Parameters.AddWithValue("@Contrasena", PasswordHashing.Hash(user.Contrasena ?? string.Empty));
             cmd.Parameters.AddWithValue("@Telefono", user.Telefono ?? string.Empty);
             cmd.Parameters.AddWithValue("@IdRol", user.IdRol ?? 0);
 
@@ -169,16 +170,16 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Users
                 if (await reader.ReadAsync())
                 {
                     result.Codigo = reader.GetInt32(reader.GetOrdinal("Codigo"));
-                    result.Mensaje = reader.GetString(reader.GetOrdinal("Mensaje"));
+                    result.Mensaje = result.Codigo < 0 ? "No fue posible completar la operación." : reader.GetString(reader.GetOrdinal("Mensaje"));
 
                     if (result.Codigo == 1 && !reader.IsDBNull(reader.GetOrdinal("IdUsuario")))
                         result.IdUsuario = reader.GetInt32(reader.GetOrdinal("IdUsuario"));
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 result.Codigo = -1;
-                result.Mensaje = ex.Message;
+                throw;
             }
 
             return result;
@@ -380,14 +381,14 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Users
                 if (await reader.ReadAsync())
                 {
                     result.Codigo = reader.GetInt32(reader.GetOrdinal("Codigo"));
-                    result.Mensaje = reader.GetString(reader.GetOrdinal("Mensaje"));
+                    result.Mensaje = result.Codigo < 0 ? "No fue posible completar la operación." : reader.GetString(reader.GetOrdinal("Mensaje"));
                     result.IdUsuario = idUsuario;
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 result.Codigo = -1;
-                result.Mensaje = ex.Message;
+                throw;
             }
 
             return result;

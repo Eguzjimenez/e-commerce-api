@@ -5,6 +5,7 @@ using Concre_Innova_API.Application.DTOs.Responses;
 using Concre_Innova_API.Application.Interfaces.Repositories;
 using Concre_Innova_API.Application.Interfaces.Services;
 using System.Security.Claims;
+using Concre_Innova_API.Shared.Helpers;
 
 namespace Concre_Innova_API.Application.Services
 {
@@ -15,19 +16,22 @@ namespace Concre_Innova_API.Application.Services
         private readonly IRecoveryRepository _recoveryRepository;
         private readonly IPasswordResetRepository _passwordResetRepository;
         private readonly ITokenService _tokenService;
+        private readonly ISessionSecurityService _sessionSecurity;
 
         public UserService(
             IUserRepository repo,
             ILoginRepository loginRepo,
             IRecoveryRepository recoveryRepo,
             IPasswordResetRepository passwordResetRepo,
-            ITokenService tokenService)
+            ITokenService tokenService,
+            ISessionSecurityService sessionSecurity)
         {
             _userRepository = repo;
             _loginRepository = loginRepo;
             _recoveryRepository = recoveryRepo;
             _passwordResetRepository = passwordResetRepo;
             _tokenService = tokenService;
+            _sessionSecurity = sessionSecurity;
         }
 
         public async Task<UserLogin> LoginAsync(string correo, string contrasena)
@@ -131,9 +135,24 @@ namespace Concre_Innova_API.Application.Services
 
         public async Task<UpdateUserInfoResponseDto> UpdateUserInfoAsync(UpdateUserInfoRequest request)
         {
+            var changesPassword = !string.IsNullOrWhiteSpace(request.Contrasena);
+            var changesEmail = !string.IsNullOrWhiteSpace(request.Correo) &&
+                !string.Equals((await _userRepository.GetUserInfoAsync(request.IdUsuario))?.Correo,
+                    request.Correo.Trim(), StringComparison.OrdinalIgnoreCase);
+            if (changesPassword)
+            {
+                var error = PasswordPolicyValidator.GetValidationMessage(request.Contrasena);
+                if (error != null) return new UpdateUserInfoResponseDto { Codigo = 0, Mensaje = error };
+            }
+            if ((changesPassword || changesEmail) &&
+                !await _sessionSecurity.VerifyPasswordAsync(request.IdUsuario, request.ContrasenaActual ?? ""))
+                return new UpdateUserInfoResponseDto { Codigo = 0, Mensaje = "Verifica tu contraseña actual para cambiar el correo o la contraseña." };
             var result = await _userRepository.UpdateUserInfoAsync(request);
             if (result.Codigo == 1)
+            {
                 result.Mensaje = "Información del usuario actualizada correctamente.";
+                result.ReautenticacionRequerida = changesPassword || changesEmail;
+            }
             return result;
         }
 
@@ -152,6 +171,8 @@ namespace Concre_Innova_API.Application.Services
                 new Claim(ClaimTypes.Role, roleName),
                 new Claim("idRol", user.IdRol!.Value.ToString()),
                 new Claim("nombreRol", roleName)
+                ,new Claim("security_stamp", user.SecurityStamp ?? "")
+                ,new Claim("session_started", DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString())
             };
         }
     }

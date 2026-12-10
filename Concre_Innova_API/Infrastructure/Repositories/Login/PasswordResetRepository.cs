@@ -1,3 +1,4 @@
+using Concre_Innova_API.Shared.Helpers;
 using Concre_Innova_API.Application.Interfaces.Repositories;
 using Concre_Innova_API.Infrastructure.Data;
 using Concre_Innova_API.Domain.Entities;
@@ -26,7 +27,7 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Login
             };
 
             cmd.Parameters.AddWithValue("@IdUsuario", idUsuario);
-            cmd.Parameters.AddWithValue("@NuevaContrasena", nuevaContrasena);
+            cmd.Parameters.AddWithValue("@NuevaContrasena", PasswordHashing.Hash(nuevaContrasena));
 
             await conn.OpenAsync();
 
@@ -39,10 +40,10 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Login
                     result.Mensaje = reader.GetString(reader.GetOrdinal("Mensaje"));
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 result.Codigo = -1;
-                result.Mensaje = ex.Message;
+                throw;
             }
 
             return result;

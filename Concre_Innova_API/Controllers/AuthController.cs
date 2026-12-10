@@ -15,6 +15,7 @@ namespace Concre_Innova_API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("authentication")]
     public class AuthController : ControllerBase
     {
         private readonly IUserService _userService;
@@ -55,8 +56,9 @@ namespace Concre_Innova_API.Controllers
 
             var correo = request!.Correo!.Trim();
             var ipAddress = HttpContext.Connection.RemoteIpAddress?.ToString() ?? string.Empty;
+            var attemptKey = $"{ipAddress}:{correo}";
 
-            if (_loginAttemptService.IsBlocked(correo, out var blockedUntil))
+            if (_loginAttemptService.IsBlocked(attemptKey, out var blockedUntil))
             {
                 await _auditService.RecordLoginAttemptAsync(
                     null,
@@ -75,7 +77,7 @@ namespace Concre_Innova_API.Controllers
 
             if (result.Codigo != 1)
             {
-                _loginAttemptService.RecordFailedAttempt(correo);
+                _loginAttemptService.RecordFailedAttempt(attemptKey);
 
                 await _auditService.RecordLoginAttemptAsync(
                     result.IdUsuario,
@@ -87,7 +89,7 @@ namespace Concre_Innova_API.Controllers
                 return Unauthorized(result);
             }
 
-            _loginAttemptService.ResetAttempts(correo);
+            _loginAttemptService.ResetAttempts(attemptKey);
 
             await _auditService.RecordLoginAttemptAsync(
                 result.IdUsuario,
@@ -132,9 +134,7 @@ namespace Concre_Innova_API.Controllers
             if (validationMessage != null)
                 return BadRequest(new { message = validationMessage });
 
-            var result = await _userService.ValidateEmailAsync(request!.Correo!);
-
-            return Ok(result);
+            return Ok(RecoveryAcknowledgement());
         }
 
         [HttpPost("reset-password")]
@@ -162,7 +162,8 @@ namespace Concre_Innova_API.Controllers
         }
 
         [HttpPost("generate-recovery-token")]
-        public async Task<IActionResult> GenerateRecoveryToken([FromBody] EmailValidationRequest request)
+        public async Task<IActionResult> GenerateRecoveryToken([FromBody] EmailValidationRequest request,
+            [FromServices] IRecoveryEmailQueue emails)
         {
             var validationMessage = _validator.ValidateRecoveryEmail(request);
             if (validationMessage != null)
@@ -171,10 +172,10 @@ namespace Concre_Innova_API.Controllers
             var validationResult = await _userService.ValidateEmailAsync(request!.Correo!);
 
             if (validationResult.Codigo != 1)
-                return BadRequest(validationResult);
+                return Ok(RecoveryAcknowledgement());
 
             if (!validationResult.IdUsuario.HasValue)
-                return BadRequest(new { message = "No se pudo identificar el usuario." });
+                return Ok(RecoveryAcknowledgement());
 
             var tokenResult = await _userService.GenerateRecoveryTokenAsync(
                 validationResult.IdUsuario.Value,
@@ -185,13 +186,13 @@ namespace Concre_Innova_API.Controllers
                 !string.IsNullOrWhiteSpace(tokenResult.CodigoRecuperacion) &&
                 tokenResult.ExpiraEn.HasValue)
             {
-                await _emailService.SendPasswordRecoveryCodeAsync(
+                emails.TryEnqueue(
                     tokenResult.Correo,
                     tokenResult.CodigoRecuperacion,
                     tokenResult.ExpiraEn.Value);
             }
 
-            return Ok(tokenResult);
+            return Ok(RecoveryAcknowledgement());
         }
 
         [HttpPost("verify-recovery-code")]
@@ -246,7 +247,9 @@ namespace Concre_Innova_API.Controllers
                 new Claim(ClaimTypes.NameIdentifier, userContext.UserId.Value.ToString()),
                 new Claim(ClaimTypes.Role, nombreRol),
                 new Claim("idRol", userContext.RoleId.Value.ToString()),
-                new Claim("nombreRol", nombreRol)
+                new Claim("nombreRol", nombreRol),
+                new Claim("security_stamp", User.FindFirstValue("security_stamp")!),
+                new Claim("session_started", User.FindFirstValue("session_started")!)
             });
 
             return Ok(new SesionRenovadaResponseDto
@@ -255,6 +258,22 @@ namespace Concre_Innova_API.Controllers
                 MinutosVigencia = _jwtSettings.ExpireMinutes
             });
         }
+
+        [Authorize]
+        [HttpPost("logout")]
+        public async Task<IActionResult> Logout([FromServices] ISessionSecurityService security)
+        {
+            var user = _requestUserContextService.GetCurrentUser(HttpContext);
+            if (!user.UserId.HasValue) return Unauthorized();
+            await security.RevokeAsync(user.UserId.Value);
+            return NoContent();
+        }
+
+        private static object RecoveryAcknowledgement() => new
+        {
+            codigo = 1,
+            mensaje = "Si existe una cuenta con ese correo, recibirás instrucciones de recuperación."
+        };
 
     }
 }

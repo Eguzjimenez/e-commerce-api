@@ -18,6 +18,12 @@ namespace Concre_Innova_API.Application.Services
             if (!AttemptsByEmail.TryGetValue(normalizedEmail, out var state))
                 return false;
 
+            if (state.LastAttempt < DateTime.UtcNow.Subtract(LockoutDuration))
+            {
+                AttemptsByEmail.TryRemove(normalizedEmail, out _);
+                return false;
+            }
+
             if (state.BlockedUntil is null)
                 return false;
 
@@ -34,18 +40,21 @@ namespace Concre_Innova_API.Application.Services
         public void RecordFailedAttempt(string email)
         {
             var normalizedEmail = NormalizeEmail(email);
+            var cutoff = DateTime.UtcNow.Subtract(LockoutDuration);
+            foreach (var pair in AttemptsByEmail)
+                if (pair.Value.LastAttempt < cutoff) AttemptsByEmail.TryRemove(pair);
 
             AttemptsByEmail.AddOrUpdate(
                 normalizedEmail,
                 _ => new LoginAttemptState { FailedAttempts = 1 },
                 (_, current) =>
                 {
-                    current.FailedAttempts++;
-
-                    if (current.FailedAttempts >= MaximumFailedAttempts)
-                        current.BlockedUntil = DateTime.UtcNow.Add(LockoutDuration);
-
-                    return current;
+                    var failures = current.FailedAttempts + 1;
+                    return new LoginAttemptState
+                    {
+                        FailedAttempts = failures,
+                        BlockedUntil = failures >= MaximumFailedAttempts ? DateTime.UtcNow.Add(LockoutDuration) : null
+                    };
                 });
         }
 
@@ -61,6 +70,7 @@ namespace Concre_Innova_API.Application.Services
 
         private class LoginAttemptState
         {
+            public DateTime LastAttempt { get; } = DateTime.UtcNow;
             public int FailedAttempts { get; set; }
             public DateTime? BlockedUntil { get; set; }
         }

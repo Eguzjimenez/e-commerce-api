@@ -6,9 +6,10 @@
     Contenido:
       - tablas, columnas, claves, restricciones e indices;
       - tipos de tabla definidos por el usuario;
-      - datos existentes, conservando valores identity;
+      - roles y permisos de referencia, sin datos transaccionales;
       - procedimientos almacenados y triggers.
 
+    Datos: no incluye cuentas, credenciales ni informacion transaccional.
 
     Ejecute este archivo sobre una instancia de SQL Server con permisos para
     crear bases de datos. Por seguridad, el archivo no elimina ni reemplaza

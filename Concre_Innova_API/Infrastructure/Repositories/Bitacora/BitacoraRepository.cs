@@ -165,10 +165,10 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Bitacora
                         result.IdBitacora = reader.GetInt32(reader.GetOrdinal("IdBitacora"));
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 result.Codigo = -1;
-                result.Mensaje = ex.Message;
+                throw;
             }
 
             return result;

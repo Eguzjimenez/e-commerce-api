@@ -40,6 +40,11 @@ namespace Concre_Innova_API.Configuration
                 if (!context.Response.HasStarted)
                     context.Response.StatusCode = CodigoClienteCancelo;
             }
+            catch (InvalidDataException)
+            {
+                context.Response.StatusCode = StatusCodes.Status400BadRequest;
+                await context.Response.WriteAsJsonAsync(new { message = "El archivo no es válido o supera la cuota permitida." });
+            }
             catch (Exception exception)
             {
                 _logger.LogError(

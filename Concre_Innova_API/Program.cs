@@ -29,10 +29,35 @@ builder.Services
             ValidateLifetime = true,
             ClockSkew = TimeSpan.FromMinutes(1)
         };
+        options.Events = new JwtBearerEvents
+        {
+            OnTokenValidated = async context =>
+            {
+                var security = context.HttpContext.RequestServices
+                    .GetRequiredService<Concre_Innova_API.Application.Interfaces.Services.ISessionSecurityService>();
+                if (context.Principal is null || !await security.ValidateAsync(context.Principal))
+                    context.Fail("La sesión fue revocada o expiró. Inicia sesión nuevamente.");
+            }
+        };
     });
 
 builder.Services.AddAuthorization();
 builder.Services.AddMemoryCache();
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.GlobalLimiter = System.Threading.RateLimiting.PartitionedRateLimiter.Create<HttpContext, string>(context =>
+        System.Threading.RateLimiting.RateLimitPartition.GetFixedWindowLimiter(
+            context.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ??
+            context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new System.Threading.RateLimiting.FixedWindowRateLimiterOptions
+            { PermitLimit = 120, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+    options.AddPolicy("authentication", context =>
+        System.Threading.RateLimiting.RateLimitPartition.GetFixedWindowLimiter(
+            context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new System.Threading.RateLimiting.FixedWindowRateLimiterOptions
+            { PermitLimit = 10, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+});
 
 // CORS
 var allowedOrigins = builder.Configuration
@@ -65,7 +90,7 @@ builder.Services.AddCors(options =>
 
 
 // Controllers
-builder.Services.AddControllers();
+builder.Services.AddControllers(options => options.Filters.Add<SafeErrorResultFilter>());
 builder.Services.AddApplicationServices(builder.Configuration);
 Directory.CreateDirectory(Path.Combine(builder.Environment.ContentRootPath, "wwwroot"));
 var app = builder.Build();
@@ -78,14 +103,23 @@ if (app.Environment.IsDevelopment())
 
 if (!app.Environment.IsDevelopment())
 {
+    app.UseHsts();
     app.UseHttpsRedirection();
 }
 
 app.UseManejoDeErrores();
 app.UseCors("AllowReactLocal");
-app.UseStaticFiles();
 app.UseAuthentication();
+app.UseRateLimiter();
 app.UseAuthorization();
+app.Use(async (context, next) =>
+{
+    context.Response.Headers.XContentTypeOptions = "nosniff";
+    context.Response.Headers["Referrer-Policy"] = "no-referrer";
+    await next();
+});
+app.UseWhen(context => !Concre_Innova_API.Controllers.PrivateFilesController.IsPrivatePath(context.Request.Path),
+    publicFiles => publicFiles.UseStaticFiles());
 app.MapControllers();
 
 app.Run();

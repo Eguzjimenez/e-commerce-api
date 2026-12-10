@@ -12,6 +12,7 @@ namespace Concre_Innova_API.Controllers
     [Route("api/[controller]")]
     public class ProductosController : ControllerBase
     {
+        private static readonly SemaphoreSlim UploadGate = new(1, 1);
         private readonly ICatalogoService _catalogoService;
         private readonly IRequestUserContextService _requestUserContextService;
         private readonly IAuditService _auditService;
@@ -162,6 +163,7 @@ namespace Concre_Innova_API.Controllers
         }
 
         [HttpPost("upload-image")]
+        [RequestSizeLimit(5 * 1024 * 1024 + 256 * 1024)]
         public async Task<IActionResult> UploadProductImage(IFormFile file)
         {
             var userContext = _requestUserContextService.GetCurrentUser(HttpContext);
@@ -171,6 +173,8 @@ namespace Concre_Innova_API.Controllers
 
             if (file == null || file.Length == 0)
                 return BadRequest(new { message = "La imagen del producto es requerida." });
+            if (file.Length > Concre_Innova_API.Shared.Helpers.ImageUploadPolicy.MaximumBytes)
+                return BadRequest(new { message = "La imagen supera los 5 MB." });
 
             var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
             var allowedExtensions = new HashSet<string> { ".jpg", ".jpeg", ".png", ".webp", ".gif" };
@@ -189,11 +193,23 @@ namespace Concre_Innova_API.Controllers
             var fileName = $"{Guid.NewGuid():N}{extension}";
             var physicalPath = Path.Combine(uploadsFolder, fileName);
 
-            await using (var stream = System.IO.File.Create(physicalPath))
+            using var content = new MemoryStream();
+            await file.CopyToAsync(content, HttpContext.RequestAborted);
+            if (!Concre_Innova_API.Shared.Helpers.ImageUploadPolicy.IsValid(content.ToArray(), extension))
+                return BadRequest(new { message = "El contenido de la imagen no corresponde al formato." });
+            await UploadGate.WaitAsync(HttpContext.RequestAborted);
+            try
             {
-                await file.CopyToAsync(stream);
-            }
+                if (new DirectoryInfo(uploadsFolder).EnumerateFiles().Sum(item => item.Length) + file.Length > 500L * 1024 * 1024)
+                    return BadRequest(new { message = "Se alcanzó la cuota del catálogo." });
+                content.Position = 0;
+                await using (var stream = System.IO.File.Create(physicalPath))
+                {
+                    await content.CopyToAsync(stream, HttpContext.RequestAborted);
+                }
 
+            }
+            finally { UploadGate.Release(); }
             var relativePath = $"images/productos/{fileName}";
             return Ok(new { ruta = relativePath, imagen = relativePath });
         }
