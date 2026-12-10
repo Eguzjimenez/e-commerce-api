@@ -11,6 +11,20 @@ namespace Concre_Innova_API.Tests;
 
 public class SecurityHardeningTests
 {
+    [Theory]
+    [InlineData("/images//comprobantes/7/file.png")]
+    [InlineData("/images/./cotizaciones/7/file.png")]
+    [InlineData("/images/productos/../visualizaciones/7/file.png")]
+    [InlineData("\\images\\comprobantes\\7\\file.png")]
+    public void File_provider_blocks_normalized_private_paths(string path)
+    {
+        var provider = new Concre_Innova_API.Infrastructure.Files.PublicFilesProvider(
+            new Microsoft.Extensions.FileProviders.NullFileProvider());
+        Assert.True(Concre_Innova_API.Infrastructure.Files.PublicFilesProvider.IsPrivate(path));
+        Assert.False(provider.GetFileInfo(path).Exists);
+        Assert.False(Concre_Innova_API.Infrastructure.Files.PublicFilesProvider.IsPrivate("images/productos/public.png"));
+    }
+
     [Fact]
     public void Password_hashes_have_unique_salts_and_reject_wrong_passwords()
     {
