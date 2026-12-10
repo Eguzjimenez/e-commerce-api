@@ -79,6 +79,7 @@ namespace Concre_Innova_API.Configuration
             services.AddScoped<IVisualizacionRepository, VisualizacionRepository>();
 
             services.AddScoped<IUserService, UserService>();
+            services.AddScoped<ISessionSecurityService, SessionSecurityService>();
             services.AddScoped<IRoleService, RoleService>();
             services.AddScoped<IBitacoraService, BitacoraService>();
             services.AddScoped<ICatalogoService, CatalogoService>();
@@ -111,6 +112,9 @@ namespace Concre_Innova_API.Configuration
             services.AddScoped<IRequestUserContextService, RequestUserContextService>();
             services.AddScoped<IAuditService, AuditService>();
             services.AddScoped<IEmailService, EmailService>();
+            services.AddSingleton<RecoveryEmailQueue>();
+            services.AddSingleton<IRecoveryEmailQueue>(sp => sp.GetRequiredService<RecoveryEmailQueue>());
+            services.AddHostedService(sp => sp.GetRequiredService<RecoveryEmailQueue>());
             services.AddScoped<ITokenService, TokenService>();
             services.AddSingleton<ILoginAttemptService, LoginAttemptService>();
             services.AddScoped<IAuthRequestValidator, AuthRequestValidator>();

@@ -9,5 +9,6 @@ namespace Concre_Innova_API.Application.DTOs.Requests
         public string? Telefono { get; set; }
         public string? Direccion { get; set; }
         public string? Contrasena { get; set; }
+        public string? ContrasenaActual { get; set; }
     }
 }

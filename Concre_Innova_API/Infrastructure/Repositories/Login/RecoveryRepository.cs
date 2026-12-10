@@ -18,6 +18,8 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Login
         private const int MaximumCodeValidationAttempts = 5;
 
         private readonly ISqlConnectionFactory _connectionFactory;
+        private static readonly object RecoveryGate = new();
+        private static readonly ConcurrentDictionary<string, DateTime> LastCodeAt = new(StringComparer.OrdinalIgnoreCase);
 
         private static readonly ConcurrentDictionary<string, RecoveryTokenInfo> RecoveryTokens = new();
         private static readonly ConcurrentDictionary<string, RecoveryCodeInfo> RecoveryCodesByEmail =
@@ -58,10 +60,10 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Login
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 result.Codigo = -1;
-                result.Mensaje = ex.Message;
+                throw;
             }
 
             return result;
@@ -70,8 +72,22 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Login
         public Task<RecoveryCodeGenerationResponseDto> GenerateRecoveryTokenAsync(int idUsuario, string correo)
         {
             var normalizedEmail = NormalizeEmail(correo);
-            var code = GenerateRecoveryCode();
-            var expirationDate = DateTime.UtcNow.AddMinutes(RecoveryCodeMinutesToLive);
+            string code;
+            DateTime expirationDate;
+            lock (RecoveryGate)
+            {
+                var now = DateTime.UtcNow;
+                foreach (var expired in LastCodeAt.Where(pair => pair.Value < now.AddHours(-1)).ToArray())
+                    LastCodeAt.TryRemove(expired.Key, out _);
+                if (LastCodeAt.TryGetValue(normalizedEmail, out var last) && now - last < TimeSpan.FromMinutes(1))
+                    return Task.FromResult(new RecoveryCodeGenerationResponseDto { Codigo = 0 });
+                LastCodeAt[normalizedEmail] = now;
+                foreach (var expiredCode in RecoveryCodesByEmail.Where(pair => pair.Value.ExpirationDate < now).ToArray())
+                    RecoveryCodesByEmail.TryRemove(expiredCode.Key, out _);
+                foreach (var expired in RecoveryTokens.Where(pair => pair.Value.ExpirationDate < now || pair.Value.IdUsuario == idUsuario).ToArray())
+                    RecoveryTokens.TryRemove(expired.Key, out _);
+                code = GenerateRecoveryCode();
+                expirationDate = DateTime.UtcNow.AddMinutes(RecoveryCodeMinutesToLive);
 
             RecoveryCodesByEmail[normalizedEmail] = new RecoveryCodeInfo
             {
@@ -82,6 +98,7 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Login
                 RemainingAttempts = MaximumCodeValidationAttempts
             };
 
+            }
             var result = new RecoveryCodeGenerationResponseDto
             {
                 Codigo = 1,
@@ -102,6 +119,8 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Login
             var normalizedCode = codigo.Trim();
             var result = new RecoveryCodeVerificationResponseDto();
 
+            lock (RecoveryGate)
+            {
             if (!RecoveryCodesByEmail.TryGetValue(normalizedEmail, out var codeInfo))
             {
                 result.Codigo = 0;
@@ -148,6 +167,7 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Login
             result.RecoveryToken = resetToken;
 
             return Task.FromResult(result);
+            }
         }
 
         public Task<UserLogin> ValidateRecoveryTokenAsync(string token)
@@ -171,7 +191,7 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Login
                 return result;
             }
 
-            if (!RecoveryTokens.TryGetValue(token, out var tokenInfo))
+            if (!(consumeToken ? RecoveryTokens.TryRemove(token, out var tokenInfo) : RecoveryTokens.TryGetValue(token, out tokenInfo)))
             {
                 result.Codigo = 0;
                 result.Mensaje = "El enlace de recuperación no es válido.";
@@ -187,8 +207,6 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Login
                 return result;
             }
 
-            if (consumeToken)
-                RecoveryTokens.TryRemove(token, out _);
 
             result.Codigo = 1;
             result.Mensaje = "El enlace de recuperación es válido.";

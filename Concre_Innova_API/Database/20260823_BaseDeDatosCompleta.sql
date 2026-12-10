@@ -6,10 +6,10 @@
     Contenido:
       - tablas, columnas, claves, restricciones e indices;
       - tipos de tabla definidos por el usuario;
-      - datos existentes, conservando valores identity;
+      - roles y permisos de referencia, sin datos transaccionales;
       - procedimientos almacenados y triggers.
 
-    Datos: Datos de desarrollo anonimizados; contrasena comun: ConcreDev2026!
+    Datos: no incluye cuentas, credenciales ni informacion transaccional.
 
     Ejecute este archivo sobre una instancia de SQL Server con permisos para
     crear bases de datos. Por seguridad, el archivo no elimina ni reemplaza
@@ -1468,115 +1468,78 @@ GO
 SET IDENTITY_INSERT [dbo].[AsesorCriterios] ON
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (13, 1, NULL, NULL, N'lavanda', 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (14, 1, NULL, NULL, N'rosal', 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (15, 1, NULL, NULL, N'hibiscus', 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (16, 1, NULL, NULL, N'bugambilia', 2)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (7, 2, NULL, NULL, N'sansevieria', 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (8, 2, NULL, NULL, N'pothos', 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (9, 2, NULL, NULL, N'sombra', 2)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (24, 3, NULL, NULL, N'rosal', 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (25, 3, NULL, NULL, N'hibiscus', 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (26, 3, NULL, NULL, N'ficus', 2)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (27, 3, NULL, NULL, N'bugambilia', 2)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (35, 4, NULL, NULL, N'decorativa', 4)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (36, 4, NULL, NULL, N'marmol', 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (37, 4, NULL, NULL, N'premium', 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (1, 5, 2, NULL, NULL, 5)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (2, 5, 4, NULL, NULL, 5)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (5, 5, NULL, 2, NULL, 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (3, 6, 1, NULL, NULL, 5)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (4, 6, 3, NULL, NULL, 5)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (6, 6, NULL, 1, NULL, 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (10, 7, NULL, NULL, N'monstera', 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (11, 7, NULL, NULL, N'ficus', 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (12, 7, NULL, NULL, N'palma', 2)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (28, 8, NULL, NULL, N'minimalista', 4)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (29, 8, NULL, NULL, N'ceramica', 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (30, 8, NULL, NULL, N'blanca', 2)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (31, 8, NULL, NULL, N'negra', 2)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (21, 9, NULL, NULL, N'monstera', 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (22, 9, NULL, NULL, N'palma', 2)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (23, 9, NULL, NULL, N'lavanda', 2)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (32, 10, NULL, NULL, N'terracota', 4)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (33, 10, NULL, NULL, N'natural', 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (34, 10, NULL, NULL, N'concreto', 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (17, 11, NULL, NULL, N'sansevieria', 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (18, 11, NULL, NULL, N'pothos', 3)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (19, 11, NULL, NULL, N'facil', 2)
 GO
 
-INSERT [dbo].[AsesorCriterios] ([IdCriterio], [IdOpcion], [IdCategoria], [IdTipo], [PalabraClave], [Peso]) VALUES (20, 11, NULL, NULL, N'cipres', 2)
 GO
 
 SET IDENTITY_INSERT [dbo].[AsesorCriterios] OFF
@@ -1585,37 +1548,26 @@ GO
 SET IDENTITY_INSERT [dbo].[AsesorOpciones] ON
 GO
 
-INSERT [dbo].[AsesorOpciones] ([IdOpcion], [IdPregunta], [Codigo], [Etiqueta], [Descripcion], [Orden], [Estado]) VALUES (1, 3, N'alta', N'Luz alta', N'Sol directo durante varias horas.', 3, N'Activo')
 GO
 
-INSERT [dbo].[AsesorOpciones] ([IdOpcion], [IdPregunta], [Codigo], [Etiqueta], [Descripcion], [Orden], [Estado]) VALUES (2, 3, N'baja', N'Luz baja', N'Espacios con poca luz natural directa.', 1, N'Activo')
 GO
 
-INSERT [dbo].[AsesorOpciones] ([IdOpcion], [IdPregunta], [Codigo], [Etiqueta], [Descripcion], [Orden], [Estado]) VALUES (3, 4, N'bastante', N'Bastante tiempo', N'Disfruto el cuidado frecuente de mis plantas.', 3, N'Activo')
 GO
 
-INSERT [dbo].[AsesorOpciones] ([IdOpcion], [IdPregunta], [Codigo], [Etiqueta], [Descripcion], [Orden], [Estado]) VALUES (4, 2, N'decorativo', N'Decorativo', N'Piezas llamativas con acabado premium.', 3, N'Activo')
 GO
 
-INSERT [dbo].[AsesorOpciones] ([IdOpcion], [IdPregunta], [Codigo], [Etiqueta], [Descripcion], [Orden], [Estado]) VALUES (5, 1, N'exterior', N'Exterior', N'Jardines, terrazas y balcones abiertos.', 2, N'Activo')
 GO
 
-INSERT [dbo].[AsesorOpciones] ([IdOpcion], [IdPregunta], [Codigo], [Etiqueta], [Descripcion], [Orden], [Estado]) VALUES (6, 1, N'interior', N'Interior', N'Salas, oficinas y habitaciones techadas.', 1, N'Activo')
 GO
 
-INSERT [dbo].[AsesorOpciones] ([IdOpcion], [IdPregunta], [Codigo], [Etiqueta], [Descripcion], [Orden], [Estado]) VALUES (7, 3, N'media', N'Luz media', N'Luz indirecta durante buena parte del dia.', 2, N'Activo')
 GO
 
-INSERT [dbo].[AsesorOpciones] ([IdOpcion], [IdPregunta], [Codigo], [Etiqueta], [Descripcion], [Orden], [Estado]) VALUES (8, 2, N'minimalista', N'Minimalista', N'Lineas simples y acabados sobrios.', 1, N'Activo')
 GO
 
-INSERT [dbo].[AsesorOpciones] ([IdOpcion], [IdPregunta], [Codigo], [Etiqueta], [Descripcion], [Orden], [Estado]) VALUES (9, 4, N'moderado', N'Tiempo moderado', N'Puedo dedicar un rato cada semana.', 2, N'Activo')
 GO
 
-INSERT [dbo].[AsesorOpciones] ([IdOpcion], [IdPregunta], [Codigo], [Etiqueta], [Descripcion], [Orden], [Estado]) VALUES (10, 2, N'natural', N'Natural', N'Materiales calidos como terracota y concreto.', 2, N'Activo')
 GO
 
-INSERT [dbo].[AsesorOpciones] ([IdOpcion], [IdPregunta], [Codigo], [Etiqueta], [Descripcion], [Orden], [Estado]) VALUES (11, 4, N'poco', N'Poco tiempo', N'Prefiero especies que casi se cuidan solas.', 1, N'Activo')
 GO
 
 SET IDENTITY_INSERT [dbo].[AsesorOpciones] OFF
@@ -1624,16 +1576,12 @@ GO
 SET IDENTITY_INSERT [dbo].[AsesorPreguntas] ON
 GO
 
-INSERT [dbo].[AsesorPreguntas] ([IdPregunta], [Codigo], [Texto], [Ayuda], [Orden], [Estado]) VALUES (1, N'espacio', N'Donde vas a colocar tus plantas o maceteros?', N'El tipo de espacio define las condiciones ambientales de la recomendacion.', 1, N'Activo')
 GO
 
-INSERT [dbo].[AsesorPreguntas] ([IdPregunta], [Codigo], [Texto], [Ayuda], [Orden], [Estado]) VALUES (2, N'estilo', N'Que estilo prefieres para tus maceteros?', N'El estilo orienta el acabado y el material de los maceteros.', 4, N'Activo')
 GO
 
-INSERT [dbo].[AsesorPreguntas] ([IdPregunta], [Codigo], [Texto], [Ayuda], [Orden], [Estado]) VALUES (3, N'luz', N'Cuanta luz natural recibe ese espacio?', N'La luz disponible determina que especies se adaptan mejor.', 2, N'Activo')
 GO
 
-INSERT [dbo].[AsesorPreguntas] ([IdPregunta], [Codigo], [Texto], [Ayuda], [Orden], [Estado]) VALUES (4, N'tiempo', N'Cuanto tiempo puedes dedicar al cuidado?', N'El tiempo disponible define el nivel de mantenimiento sugerido.', 3, N'Activo')
 GO
 
 SET IDENTITY_INSERT [dbo].[AsesorPreguntas] OFF
@@ -1642,1507 +1590,1006 @@ GO
 SET IDENTITY_INSERT [dbo].[Bitacora] ON
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3, 1, N'Usuarios', N'LOGIN', N'Evento de desarrollo 3', CAST(N'2026-06-11T17:44:22.360' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4, 1, N'Usuarios', N'LOGIN', N'Evento de desarrollo 4', CAST(N'2026-06-11T17:55:18.360' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (5, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 5', CAST(N'2026-06-11T17:55:28.810' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (6, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 6', CAST(N'2026-06-11T17:55:28.810' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (7, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 7', CAST(N'2026-06-11T17:56:10.243' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8, 1, N'Usuarios', N'LOGIN', N'Evento de desarrollo 8', CAST(N'2026-06-11T18:00:25.953' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (9, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 9', CAST(N'2026-06-11T18:03:45.793' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (10, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 10', CAST(N'2026-06-11T18:03:45.797' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (11, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 11', CAST(N'2026-06-11T18:04:05.153' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (12, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 12', CAST(N'2026-06-11T18:04:07.870' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (13, 2, N'Usuarios', N'LOGIN', N'Evento de desarrollo 13', CAST(N'2026-06-11T18:05:07.477' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (14, 1, N'Usuarios', N'LOGIN', N'Evento de desarrollo 14', CAST(N'2026-06-11T18:05:51.870' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (15, 3, N'Usuarios', N'LOGIN', N'Evento de desarrollo 15', CAST(N'2026-06-11T18:07:16.210' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (16, 11, N'Usuarios', N'LOGIN', N'Evento de desarrollo 16', CAST(N'2026-06-11T18:09:57.810' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (17, 1, N'Usuarios', N'LOGIN', N'Evento de desarrollo 17', CAST(N'2026-06-11T18:10:48.390' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (18, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 18', CAST(N'2026-06-11T18:10:52.470' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (19, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 19', CAST(N'2026-06-11T18:10:52.473' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (20, 1, N'Usuarios', N'UPDATE', N'Evento de desarrollo 20', CAST(N'2026-06-11T18:11:07.590' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (21, 1, N'Usuarios', N'UPDATE', N'Evento de desarrollo 21', CAST(N'2026-06-11T18:11:07.597' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (22, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 22', CAST(N'2026-06-11T18:11:09.003' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (23, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 23', CAST(N'2026-06-11T18:11:09.003' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (24, 1, N'Usuarios', N'DELETE', N'Evento de desarrollo 24', CAST(N'2026-06-11T18:11:33.247' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (25, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 25', CAST(N'2026-06-11T18:11:34.767' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (26, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 26', CAST(N'2026-06-11T18:11:34.767' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (27, 1, N'Usuarios', N'UPDATE', N'Evento de desarrollo 27', CAST(N'2026-06-11T18:11:43.770' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (28, 1, N'Usuarios', N'UPDATE', N'Evento de desarrollo 28', CAST(N'2026-06-11T18:11:43.777' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (29, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 29', CAST(N'2026-06-11T18:11:45.207' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (30, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 30', CAST(N'2026-06-11T18:11:45.207' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (31, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 31', CAST(N'2026-06-11T18:18:35.057' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (32, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 32', CAST(N'2026-06-11T18:18:35.057' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (33, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 33', CAST(N'2026-06-11T18:24:36.580' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (34, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 34', CAST(N'2026-06-11T18:24:36.580' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1033, 2, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1033', CAST(N'2026-06-11T18:33:27.093' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1034, 1, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1034', CAST(N'2026-06-11T18:33:59.863' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1035, 2, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1035', CAST(N'2026-06-11T18:38:55.050' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1036, 3, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1036', CAST(N'2026-06-11T19:03:36.303' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1037, 1, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1037', CAST(N'2026-06-11T19:04:07.750' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1038, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 1038', CAST(N'2026-06-11T19:04:15.830' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1039, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1039', CAST(N'2026-06-11T19:04:15.830' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1040, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1040', CAST(N'2026-06-11T19:04:20.143' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1041, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 1041', CAST(N'2026-06-11T19:04:20.143' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1042, 2, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1042', CAST(N'2026-06-11T19:04:44.183' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1043, 3, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1043', CAST(N'2026-06-11T19:09:35.630' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1044, 2, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1044', CAST(N'2026-06-11T19:10:33.117' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1045, 1, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1045', CAST(N'2026-06-11T19:11:46.457' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1046, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1046', CAST(N'2026-06-11T19:12:57.827' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1047, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 1047', CAST(N'2026-06-11T19:12:57.830' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1048, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1048', CAST(N'2026-06-11T19:13:05.500' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1049, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1049', CAST(N'2026-06-11T19:13:34.240' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1050, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 1050', CAST(N'2026-06-11T19:13:34.240' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1051, 1, N'Usuarios', N'UPDATE', N'Evento de desarrollo 1051', CAST(N'2026-06-11T19:13:59.327' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1052, 1, N'Usuarios', N'UPDATE', N'Evento de desarrollo 1052', CAST(N'2026-06-11T19:13:59.337' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1053, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1053', CAST(N'2026-06-11T19:14:00.760' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1054, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 1054', CAST(N'2026-06-11T19:14:00.760' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1055, 1, N'Usuarios', N'DELETE', N'Evento de desarrollo 1055', CAST(N'2026-06-11T19:14:12.800' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1056, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 1056', CAST(N'2026-06-11T19:14:13.940' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1057, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1057', CAST(N'2026-06-11T19:14:13.940' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1058, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 1058', CAST(N'2026-06-11T19:14:51.350' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1059, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1059', CAST(N'2026-06-11T19:14:51.350' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1060, 1, N'Usuarios', N'UPDATE', N'Evento de desarrollo 1060', CAST(N'2026-06-11T19:14:59.100' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1061, 1, N'Usuarios', N'UPDATE', N'Evento de desarrollo 1061', CAST(N'2026-06-11T19:14:59.107' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1062, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1062', CAST(N'2026-06-11T19:15:00.420' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1063, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 1063', CAST(N'2026-06-11T19:15:00.420' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1064, 12, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1064', CAST(N'2026-06-11T19:15:18.007' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1065, 12, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1065', CAST(N'2026-06-11T19:15:27.057' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1066, 12, N'Roles', N'ACCESS', N'Evento de desarrollo 1066', CAST(N'2026-06-11T19:15:27.057' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1067, 12, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1067', CAST(N'2026-06-11T19:15:54.907' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1068, 12, N'Roles', N'ACCESS', N'Evento de desarrollo 1068', CAST(N'2026-06-11T19:15:54.907' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1069, 12, N'Usuarios', N'CREATE', N'Evento de desarrollo 1069', CAST(N'2026-06-11T19:16:33.343' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1070, 12, N'Usuarios', N'INSERT', N'Evento de desarrollo 1070', CAST(N'2026-06-11T19:16:33.350' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1071, 12, N'Roles', N'ACCESS', N'Evento de desarrollo 1071', CAST(N'2026-06-11T19:16:34.873' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1072, 12, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1072', CAST(N'2026-06-11T19:16:34.873' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1073, 13, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1073', CAST(N'2026-06-11T19:16:51.830' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1074, 12, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1074', CAST(N'2026-06-11T19:17:21.480' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1075, 12, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1075', CAST(N'2026-06-11T19:17:25.600' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1076, 12, N'Roles', N'ACCESS', N'Evento de desarrollo 1076', CAST(N'2026-06-11T19:17:25.600' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1077, 12, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1077', CAST(N'2026-06-11T19:17:42.933' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1078, 12, N'Roles', N'ACCESS', N'Evento de desarrollo 1078', CAST(N'2026-06-11T19:17:42.933' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1079, 3, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1079', CAST(N'2026-06-11T19:18:39.183' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1080, 12, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1080', CAST(N'2026-06-11T19:20:06.740' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1081, 12, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1081', CAST(N'2026-06-11T19:20:10.527' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1082, 12, N'Roles', N'ACCESS', N'Evento de desarrollo 1082', CAST(N'2026-06-11T19:20:10.527' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1083, 12, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1083', CAST(N'2026-06-11T19:20:16.467' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1084, 12, N'Usuarios', N'DELETE', N'Evento de desarrollo 1084', CAST(N'2026-06-11T19:20:41.393' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1085, 12, N'Roles', N'ACCESS', N'Evento de desarrollo 1085', CAST(N'2026-06-11T19:20:42.883' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1086, 12, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1086', CAST(N'2026-06-11T19:20:42.883' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1087, 12, N'Roles', N'ACCESS', N'Evento de desarrollo 1087', CAST(N'2026-06-11T19:20:48.107' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1088, 12, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1088', CAST(N'2026-06-11T19:20:48.107' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1089, 1, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1089', CAST(N'2026-06-11T19:21:26.243' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1090, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 1090', CAST(N'2026-06-11T19:21:29.757' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1091, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1091', CAST(N'2026-06-11T19:21:29.757' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1092, 1, N'Usuarios', N'UPDATE', N'Evento de desarrollo 1092', CAST(N'2026-06-11T19:21:36.363' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1093, 1, N'Usuarios', N'UPDATE', N'Evento de desarrollo 1093', CAST(N'2026-06-11T19:21:36.370' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1094, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1094', CAST(N'2026-06-11T19:21:37.583' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1095, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 1095', CAST(N'2026-06-11T19:21:37.583' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1096, 1, N'Usuarios', N'DELETE', N'Evento de desarrollo 1096', CAST(N'2026-06-11T19:21:44.670' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1097, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1097', CAST(N'2026-06-11T19:21:45.667' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1098, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 1098', CAST(N'2026-06-11T19:21:45.667' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1099, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 1099', CAST(N'2026-06-11T19:21:47.400' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1100, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1100', CAST(N'2026-06-11T19:21:47.400' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1101, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1101', CAST(N'2026-06-11T19:21:54.187' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1102, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 1102', CAST(N'2026-06-11T19:21:54.187' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1103, 1, N'Usuarios', N'UPDATE', N'Evento de desarrollo 1103', CAST(N'2026-06-11T19:22:09.540' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1104, 1, N'Usuarios', N'UPDATE', N'Evento de desarrollo 1104', CAST(N'2026-06-11T19:22:09.547' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1105, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1105', CAST(N'2026-06-11T19:22:10.957' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1106, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 1106', CAST(N'2026-06-11T19:22:10.957' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1107, 12, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1107', CAST(N'2026-06-11T19:22:24.847' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1108, 12, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1108', CAST(N'2026-06-11T19:22:28.457' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1109, 12, N'Roles', N'ACCESS', N'Evento de desarrollo 1109', CAST(N'2026-06-11T19:22:28.460' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1110, 2, N'Usuarios', N'DENIED', N'Evento de desarrollo 1110', CAST(N'2026-06-15T18:56:27.250' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1111, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1111', CAST(N'2026-06-15T18:57:08.840' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1112, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 1112', CAST(N'2026-06-15T18:57:08.860' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1113, 2, N'Usuarios', N'DENIED', N'Evento de desarrollo 1113', CAST(N'2026-06-15T18:57:08.890' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1114, 2, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1114', CAST(N'2026-06-15T18:58:09.080' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1115, 1, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1115', CAST(N'2026-06-15T18:58:14.743' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1116, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1116', CAST(N'2026-06-15T19:14:29.027' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1117, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 1117', CAST(N'2026-06-15T19:14:29.113' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1118, 2, N'Usuarios', N'DENIED', N'Evento de desarrollo 1118', CAST(N'2026-06-15T19:14:29.157' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1119, 2, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1119', CAST(N'2026-06-15T19:15:54.010' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1120, 1, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1120', CAST(N'2026-06-15T19:16:28.600' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1121, 1, N'Usuarios', N'LOGIN', N'Evento de desarrollo 1121', CAST(N'2026-06-23T23:51:08.320' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1122, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1122', CAST(N'2026-06-23T23:51:20.053' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1123, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 1123', CAST(N'2026-06-23T23:51:20.053' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1124, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1124', CAST(N'2026-06-23T23:51:23.737' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1125, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 1125', CAST(N'2026-06-23T23:51:23.737' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1126, 12, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1126', CAST(N'2026-07-03T01:05:07.247' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1127, 1, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1127', CAST(N'2026-07-03T01:06:10.377' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1128, 12, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1128', CAST(N'2026-07-03T01:06:59.313' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1129, 1, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1129', CAST(N'2026-07-21T12:43:59.573' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1130, 13, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1130', CAST(N'2026-07-21T12:43:59.640' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1131, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1131', CAST(N'2026-07-21T12:43:59.667' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1132, 1, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1132', CAST(N'2026-07-21T12:44:11.810' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1133, 1, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1133', CAST(N'2026-07-21T12:44:27.670' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1134, 1, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1134', CAST(N'2026-07-21T12:44:43.920' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1135, 1, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1135', CAST(N'2026-07-21T12:45:01.650' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1136, 1, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1136', CAST(N'2026-07-21T12:46:48.840' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1137, 13, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1137', CAST(N'2026-07-21T12:46:48.900' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1138, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1138', CAST(N'2026-07-21T12:46:48.920' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1139, 1, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1139', CAST(N'2026-07-21T12:47:16.687' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1140, 1, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1140', CAST(N'2026-07-21T12:48:11.627' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1141, 1, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1141', CAST(N'2026-07-21T12:49:42.380' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1142, 13, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1142', CAST(N'2026-07-21T12:49:42.450' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1143, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1143', CAST(N'2026-07-21T12:49:42.470' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1144, 13, N'Categorias', N'DENIED', N'Evento de desarrollo 1144', CAST(N'2026-07-21T12:49:42.633' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1145, 11, N'Categorias', N'DENIED', N'Evento de desarrollo 1145', CAST(N'2026-07-21T12:49:42.677' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1146, 13, N'Categorias', N'DENIED', N'Evento de desarrollo 1146', CAST(N'2026-07-21T12:49:42.707' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1147, 11, N'Categorias', N'DENIED', N'Evento de desarrollo 1147', CAST(N'2026-07-21T12:49:42.713' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1149, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1149', CAST(N'2026-07-23T03:33:33.967' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1150, 11, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1150', CAST(N'2026-07-23T03:34:04.707' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1151, 11, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1151', CAST(N'2026-07-23T03:34:33.377' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1152, 11, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1152', CAST(N'2026-07-23T03:35:14.907' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1153, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1153', CAST(N'2026-07-23T03:36:06.383' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1154, 11, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1154', CAST(N'2026-07-23T03:36:06.407' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1158, NULL, N'Login', N'LOGIN_FAILED', N'Evento de desarrollo 1158', CAST(N'2026-07-23T08:07:45.737' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1190, NULL, N'Login', N'LOGIN_FAILED', N'Evento de desarrollo 1190', CAST(N'2026-07-23T08:19:22.203' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1203, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1203', CAST(N'2026-07-23T08:40:13.067' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1204, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1204', CAST(N'2026-07-23T08:40:30.283' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1205, 11, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1205', CAST(N'2026-07-23T08:40:30.370' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1210, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1210', CAST(N'2026-07-23T08:45:20.760' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1211, 11, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1211', CAST(N'2026-07-23T08:45:21.940' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1212, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1212', CAST(N'2026-07-23T09:56:44.923' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1213, 11, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1213', CAST(N'2026-07-23T09:57:02.000' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1214, 11, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1214', CAST(N'2026-07-23T09:58:06.590' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1215, 11, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1215', CAST(N'2026-07-23T09:58:24.707' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1216, 11, N'Pedidos', N'INSERT', N'Evento de desarrollo 1216', CAST(N'2026-07-23T09:59:40.573' AS DateTime), NULL)
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1217, 11, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1217', CAST(N'2026-07-23T10:00:07.980' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1218, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1218', CAST(N'2026-07-23T10:00:32.050' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1219, 11, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1219', CAST(N'2026-07-23T10:00:34.593' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1220, 12, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1220', CAST(N'2026-07-23T10:01:09.847' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1221, 12, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1221', CAST(N'2026-07-23T10:02:07.013' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1222, 12, N'Roles', N'ACCESS', N'Evento de desarrollo 1222', CAST(N'2026-07-23T10:02:07.013' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1223, 12, N'Permisos', N'ACCESS', N'Evento de desarrollo 1223', CAST(N'2026-07-23T10:02:24.630' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1224, 13, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1224', CAST(N'2026-07-23T10:03:13.707' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1225, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1225', CAST(N'2026-07-23T10:20:03.940' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1226, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1226', CAST(N'2026-07-23T10:20:21.737' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1227, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1227', CAST(N'2026-07-23T10:21:13.770' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1228, 11, N'Cotizaciones', N'CREATE', N'Evento de desarrollo 1228', CAST(N'2026-07-23T10:21:13.837' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1229, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1229', CAST(N'2026-07-23T10:22:40.943' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1230, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1230', CAST(N'2026-07-23T10:26:02.267' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1231, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1231', CAST(N'2026-07-23T10:26:13.213' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1232, 12, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1232', CAST(N'2026-07-23T10:45:47.417' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1233, NULL, N'Login', N'LOGIN_FAILED', N'Evento de desarrollo 1233', CAST(N'2026-07-23T10:45:47.473' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1234, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1234', CAST(N'2026-07-23T10:46:10.003' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1235, 12, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1235', CAST(N'2026-07-23T10:46:10.013' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1236, 11, N'Cotizaciones', N'CREATE', N'Evento de desarrollo 1236', CAST(N'2026-07-23T10:46:10.143' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1237, 12, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1237', CAST(N'2026-07-23T10:46:10.197' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1238, 11, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1238', CAST(N'2026-07-23T10:46:10.300' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1239, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1239', CAST(N'2026-07-23T10:46:39.253' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1240, 12, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1240', CAST(N'2026-07-23T10:46:39.263' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1241, 11, N'Cotizaciones', N'CREATE', N'Evento de desarrollo 1241', CAST(N'2026-07-23T10:46:39.273' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1242, 12, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1242', CAST(N'2026-07-23T10:46:39.283' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1243, 11, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1243', CAST(N'2026-07-23T10:46:39.290' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1244, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1244', CAST(N'2026-07-23T11:03:23.870' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1245, 11, N'Cotizaciones', N'CREATE', N'Evento de desarrollo 1245', CAST(N'2026-07-23T11:03:24.087' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1246, 1, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1246', CAST(N'2026-07-23T11:58:21.343' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1247, 1, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1247', CAST(N'2026-07-23T11:58:45.750' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1248, 2, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1248', CAST(N'2026-07-23T12:16:47.617' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1249, 11, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1249', CAST(N'2026-07-23T12:16:48.687' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1250, 2, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1250', CAST(N'2026-07-23T12:16:50.920' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1251, 2, N'Cotizaciones', N'CREATE', N'Evento de desarrollo 1251', CAST(N'2026-07-23T12:16:50.950' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1252, 2, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1252', CAST(N'2026-07-23T12:19:48.927' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1253, 11, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1253', CAST(N'2026-07-23T12:19:52.300' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1254, 2, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1254', CAST(N'2026-07-23T12:19:59.040' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1255, 2, N'Cotizaciones', N'CREATE', N'Evento de desarrollo 1255', CAST(N'2026-07-23T12:19:59.067' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1256, 2, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1256', CAST(N'2026-07-23T12:21:47.207' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1257, 11, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1257', CAST(N'2026-07-23T12:21:54.580' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1258, 2, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1258', CAST(N'2026-07-23T12:22:06.180' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1259, 2, N'Cotizaciones', N'CREATE', N'Evento de desarrollo 1259', CAST(N'2026-07-23T12:22:06.213' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1260, 2, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1260', CAST(N'2026-07-23T12:24:14.383' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1261, 11, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1261', CAST(N'2026-07-23T12:24:24.710' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1262, 2, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1262', CAST(N'2026-07-23T12:24:35.150' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1263, 2, N'Cotizaciones', N'CREATE', N'Evento de desarrollo 1263', CAST(N'2026-07-23T12:24:35.187' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1267, NULL, N'Login', N'LOGIN_FAILED', N'Evento de desarrollo 1267', CAST(N'2026-07-23T13:18:34.820' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1312, NULL, N'Login', N'LOGIN_FAILED', N'Evento de desarrollo 1312', CAST(N'2026-07-23T13:35:44.867' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1326, NULL, N'Login', N'LOGIN_FAILED', N'Evento de desarrollo 1326', CAST(N'2026-07-23T15:08:15.057' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1327, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1327', CAST(N'2026-07-23T15:08:32.697' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1328, 11, N'Pedidos', N'INSERT', N'Evento de desarrollo 1328', CAST(N'2026-07-23T15:11:07.377' AS DateTime), NULL)
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1329, 11, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1329', CAST(N'2026-07-23T15:11:55.440' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1330, 11, N'Cotizaciones', N'CREATE', N'Evento de desarrollo 1330', CAST(N'2026-07-23T15:14:03.367' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1331, 12, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1331', CAST(N'2026-07-23T15:15:15.360' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1332, 12, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1332', CAST(N'2026-07-23T15:15:58.167' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1333, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1333', CAST(N'2026-07-23T15:16:36.853' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1334, 11, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1334', CAST(N'2026-07-23T15:16:51.317' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1335, 12, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1335', CAST(N'2026-07-23T15:18:06.833' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1336, 12, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1336', CAST(N'2026-07-23T15:18:30.417' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1337, 12, N'Productos', N'UPDATE', N'Evento de desarrollo 1337', CAST(N'2026-07-23T15:19:13.267' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1338, 12, N'Productos', N'SUCCESS', N'Evento de desarrollo 1338', CAST(N'2026-07-23T15:19:13.297' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1339, 12, N'Cotizaciones', N'CREATE', N'Evento de desarrollo 1339', CAST(N'2026-07-23T15:19:25.080' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1340, 12, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1340', CAST(N'2026-07-23T15:19:28.780' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1341, 12, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1341', CAST(N'2026-07-23T15:19:40.937' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1342, 12, N'Roles', N'ACCESS', N'Evento de desarrollo 1342', CAST(N'2026-07-23T15:20:23.890' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1343, 12, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1343', CAST(N'2026-07-23T15:20:23.890' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1344, 12, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1344', CAST(N'2026-07-23T15:20:37.993' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1345, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1345', CAST(N'2026-07-23T15:21:07.773' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1346, 11, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1346', CAST(N'2026-07-23T15:21:28.290' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1347, 11, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1347', CAST(N'2026-07-23T15:23:08.300' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1348, 11, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1348', CAST(N'2026-07-23T15:23:45.720' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1349, 12, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1349', CAST(N'2026-07-23T15:24:51.187' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1350, 12, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1350', CAST(N'2026-07-23T15:25:16.487' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1351, 12, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1351', CAST(N'2026-07-23T15:25:35.843' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1355, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1355', CAST(N'2026-07-23T18:01:27.343' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1356, 11, N'Cotizaciones', N'CREATE', N'Evento de desarrollo 1356', CAST(N'2026-07-23T18:02:18.560' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1357, 12, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1357', CAST(N'2026-07-23T18:02:43.490' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1358, 12, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1358', CAST(N'2026-07-23T18:02:49.843' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1359, 12, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1359', CAST(N'2026-07-23T18:03:27.943' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1360, 11, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1360', CAST(N'2026-07-23T18:04:00.340' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1361, 11, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1361', CAST(N'2026-07-23T18:04:18.927' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1362, 12, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1362', CAST(N'2026-07-23T18:04:43.213' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1363, 12, N'Cotizaciones', N'UPDATE', N'Evento de desarrollo 1363', CAST(N'2026-07-23T18:05:31.103' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1379, 12, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 1379', CAST(N'2026-08-12T23:05:23.413' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1380, 12, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1380', CAST(N'2026-08-12T23:05:29.947' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1381, 12, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1381', CAST(N'2026-08-12T23:05:36.510' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1382, 12, N'Roles', N'ACCESS', N'Evento de desarrollo 1382', CAST(N'2026-08-12T23:05:48.050' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1383, 12, N'Usuarios', N'ACCESS', N'Evento de desarrollo 1383', CAST(N'2026-08-12T23:05:48.053' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1384, 12, N'Permisos', N'ACCESS', N'Evento de desarrollo 1384', CAST(N'2026-08-12T23:05:58.270' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1385, 12, N'Permisos', N'ACCESS', N'Evento de desarrollo 1385', CAST(N'2026-08-12T23:06:03.380' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1386, 12, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1386', CAST(N'2026-08-12T23:06:34.057' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1387, 12, N'Pedidos', N'ACCESS', N'Evento de desarrollo 1387', CAST(N'2026-08-12T23:06:39.527' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1388, 12, N'Chats', N'UPDATE', N'Evento de desarrollo 1388', CAST(N'2026-08-12T23:07:26.790' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1389, 12, N'MensajesChat', N'CREATE', N'Evento de desarrollo 1389', CAST(N'2026-08-12T23:08:08.580' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1391, 1, N'Productos', N'DUPLICATE', N'Evento de desarrollo 1391', CAST(N'2026-08-13T10:55:21.317' AS DateTime), NULL)
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (1392, 1, N'Productos', N'SUCCESS', N'Evento de desarrollo 1392', CAST(N'2026-08-13T10:55:21.327' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (2391, 1, N'Productos', N'DUPLICATE', N'Evento de desarrollo 2391', CAST(N'2026-08-13T10:56:08.390' AS DateTime), NULL)
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (2392, 1, N'Productos', N'SUCCESS', N'Evento de desarrollo 2392', CAST(N'2026-08-13T10:56:08.397' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (2393, 1, N'Productos', N'UPDATE', N'Evento de desarrollo 2393', CAST(N'2026-08-13T10:56:40.880' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (2394, 1, N'Productos', N'SUCCESS', N'Evento de desarrollo 2394', CAST(N'2026-08-13T10:56:40.900' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (2395, 3, N'Productos', N'DENIED', N'Evento de desarrollo 2395', CAST(N'2026-08-13T10:57:07.237' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (2396, 1, N'Productos', N'DENIED', N'Evento de desarrollo 2396', CAST(N'2026-08-13T10:57:07.263' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (2397, 1, N'Chats', N'UPDATE', N'Evento de desarrollo 2397', CAST(N'2026-08-13T10:57:07.293' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (2398, 1, N'Productos', N'DENIED', N'Evento de desarrollo 2398', CAST(N'2026-08-13T10:57:36.680' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (2399, 1, N'Productos', N'UPDATE', N'Evento de desarrollo 2399', CAST(N'2026-08-13T10:57:54.610' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (2400, 1, N'Productos', N'SUCCESS', N'Evento de desarrollo 2400', CAST(N'2026-08-13T10:57:54.613' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (2401, 1, N'Productos', N'DENIED', N'Evento de desarrollo 2401', CAST(N'2026-08-13T10:57:54.620' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (2402, 1, N'Productos', N'DENIED', N'Evento de desarrollo 2402', CAST(N'2026-08-13T10:57:54.630' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (2403, 1, N'Productos', N'UPDATE', N'Evento de desarrollo 2403', CAST(N'2026-08-13T10:57:54.633' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (2404, 1, N'Productos', N'SUCCESS', N'Evento de desarrollo 2404', CAST(N'2026-08-13T10:57:54.637' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3391, 3, N'Usuarios', N'DENIED', N'Evento de desarrollo 3391', CAST(N'2026-08-13T11:19:06.187' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3392, 1, N'Usuarios', N'DENIED', N'Evento de desarrollo 3392', CAST(N'2026-08-13T11:19:06.210' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3393, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 3393', CAST(N'2026-08-13T11:19:06.217' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3394, 3, N'Usuarios', N'DENIED', N'Evento de desarrollo 3394', CAST(N'2026-08-13T11:19:06.290' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3395, 1, N'Usuarios', N'DENIED', N'Evento de desarrollo 3395', CAST(N'2026-08-13T11:19:06.293' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3396, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 3396', CAST(N'2026-08-13T11:19:06.303' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3397, 3, N'Usuarios', N'DENIED', N'Evento de desarrollo 3397', CAST(N'2026-08-13T11:19:06.350' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3398, 1, N'Usuarios', N'DENIED', N'Evento de desarrollo 3398', CAST(N'2026-08-13T11:19:06.350' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3399, 3, N'Usuarios', N'DENIED', N'Evento de desarrollo 3399', CAST(N'2026-08-13T11:19:06.363' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3400, 1, N'Usuarios', N'DENIED', N'Evento de desarrollo 3400', CAST(N'2026-08-13T11:19:06.370' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3401, 3, N'Roles', N'DENIED', N'Evento de desarrollo 3401', CAST(N'2026-08-13T11:19:06.390' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3402, 1, N'Roles', N'DENIED', N'Evento de desarrollo 3402', CAST(N'2026-08-13T11:19:06.397' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3403, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 3403', CAST(N'2026-08-13T11:19:06.400' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3404, 3, N'Permisos', N'DENIED', N'Evento de desarrollo 3404', CAST(N'2026-08-13T11:19:06.420' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3405, 1, N'Permisos', N'DENIED', N'Evento de desarrollo 3405', CAST(N'2026-08-13T11:19:06.423' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3406, 1, N'Permisos', N'ACCESS', N'Evento de desarrollo 3406', CAST(N'2026-08-13T11:19:06.427' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3407, 3, N'Bitacora', N'DENIED', N'Evento de desarrollo 3407', CAST(N'2026-08-13T11:19:06.480' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3408, 1, N'Bitacora', N'DENIED', N'Evento de desarrollo 3408', CAST(N'2026-08-13T11:19:06.483' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3409, 3, N'Estadisticas', N'DENIED', N'Evento de desarrollo 3409', CAST(N'2026-08-13T11:19:06.520' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3410, 1, N'Estadisticas', N'DENIED', N'Evento de desarrollo 3410', CAST(N'2026-08-13T11:19:06.523' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3411, 3, N'Estadisticas', N'DENIED', N'Evento de desarrollo 3411', CAST(N'2026-08-13T11:19:06.570' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3412, 1, N'Estadisticas', N'DENIED', N'Evento de desarrollo 3412', CAST(N'2026-08-13T11:19:06.570' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3413, 3, N'Reportes', N'DENIED', N'Evento de desarrollo 3413', CAST(N'2026-08-13T11:19:06.810' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3414, 1, N'Reportes', N'ACCESS', N'Evento de desarrollo 3414', CAST(N'2026-08-13T11:19:06.837' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3415, 1, N'Reportes', N'ACCESS', N'Evento de desarrollo 3415', CAST(N'2026-08-13T11:19:06.850' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3416, 3, N'Reportes', N'DENIED', N'Evento de desarrollo 3416', CAST(N'2026-08-13T11:19:06.867' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3417, 3, N'Pedidos', N'DENIED', N'Evento de desarrollo 3417', CAST(N'2026-08-13T11:19:06.903' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3418, 1, N'Pedidos', N'DENIED', N'Evento de desarrollo 3418', CAST(N'2026-08-13T11:19:06.910' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3419, 1, N'Pedidos', N'ACCESS', N'Evento de desarrollo 3419', CAST(N'2026-08-13T11:19:06.923' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3420, 3, N'Categorias', N'DENIED', N'Evento de desarrollo 3420', CAST(N'2026-08-13T11:19:06.943' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3421, 1, N'Categorias', N'DENIED', N'Evento de desarrollo 3421', CAST(N'2026-08-13T11:19:06.950' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3422, 3, N'Categorias', N'DENIED', N'Evento de desarrollo 3422', CAST(N'2026-08-13T11:19:06.973' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3423, 1, N'Categorias', N'DENIED', N'Evento de desarrollo 3423', CAST(N'2026-08-13T11:19:06.977' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3424, 1, N'Categorias', N'CREATE', N'Evento de desarrollo 3424', CAST(N'2026-08-13T11:19:06.980' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3425, 1, N'Categorias', N'SUCCESS', N'Evento de desarrollo 3425', CAST(N'2026-08-13T11:19:06.987' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3426, 3, N'Categorias', N'DENIED', N'Evento de desarrollo 3426', CAST(N'2026-08-13T11:19:07.003' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3427, 1, N'Categorias', N'DENIED', N'Evento de desarrollo 3427', CAST(N'2026-08-13T11:19:07.010' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3428, 1, N'Categorias', N'DELETE', N'Evento de desarrollo 3428', CAST(N'2026-08-13T11:19:07.010' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3429, 1, N'Categorias', N'FAILED', N'Evento de desarrollo 3429', CAST(N'2026-08-13T11:19:07.017' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3430, 3, N'TiposProducto', N'DENIED', N'Evento de desarrollo 3430', CAST(N'2026-08-13T11:19:07.030' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3431, 1, N'TiposProducto', N'DENIED', N'Evento de desarrollo 3431', CAST(N'2026-08-13T11:19:07.033' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3432, 3, N'Productos', N'DENIED', N'Evento de desarrollo 3432', CAST(N'2026-08-13T11:19:07.063' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3433, 1, N'Productos', N'DENIED', N'Evento de desarrollo 3433', CAST(N'2026-08-13T11:19:07.070' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3434, 1, N'Productos', N'CREATE', N'Evento de desarrollo 3434', CAST(N'2026-08-13T11:19:07.073' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3435, 1, N'Productos', N'SUCCESS', N'Evento de desarrollo 3435', CAST(N'2026-08-13T11:19:07.090' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3436, 3, N'Productos', N'DENIED', N'Evento de desarrollo 3436', CAST(N'2026-08-13T11:19:07.107' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3437, 1, N'Productos', N'DENIED', N'Evento de desarrollo 3437', CAST(N'2026-08-13T11:19:07.110' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3438, 1, N'Productos', N'DELETE', N'Evento de desarrollo 3438', CAST(N'2026-08-13T11:19:07.113' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3439, 1, N'Productos', N'FAILED', N'Evento de desarrollo 3439', CAST(N'2026-08-13T11:19:07.120' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3440, 3, N'Productos', N'DENIED', N'Evento de desarrollo 3440', CAST(N'2026-08-13T11:19:07.133' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3441, 1, N'Productos', N'FAILED', N'Evento de desarrollo 3441', CAST(N'2026-08-13T11:19:07.147' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3442, 1, N'Productos', N'FAILED', N'Evento de desarrollo 3442', CAST(N'2026-08-13T11:19:07.150' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3443, 3, N'Empresa', N'DENIED', N'Evento de desarrollo 3443', CAST(N'2026-08-13T11:19:07.310' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3444, 1, N'Empresa', N'DENIED', N'Evento de desarrollo 3444', CAST(N'2026-08-13T11:19:07.317' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3445, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 3445', CAST(N'2026-08-13T11:20:17.237' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3446, 3, N'Usuarios', N'ACCESS', N'Evento de desarrollo 3446', CAST(N'2026-08-13T11:20:17.290' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3447, 3, N'Usuarios', N'DENIED', N'Evento de desarrollo 3447', CAST(N'2026-08-13T11:20:17.293' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3448, 3, N'Usuarios', N'ACCESS', N'Evento de desarrollo 3448', CAST(N'2026-08-13T11:20:17.333' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3449, 3, N'Usuarios', N'DENIED', N'Evento de desarrollo 3449', CAST(N'2026-08-13T11:20:17.350' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3450, 1, N'Productos', N'CREATE', N'Evento de desarrollo 3450', CAST(N'2026-08-13T11:20:17.530' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3451, 1, N'Productos', N'ERROR', N'Evento de desarrollo 3451', CAST(N'2026-08-13T11:20:17.537' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3452, 1, N'Productos', N'CREATE', N'Evento de desarrollo 3452', CAST(N'2026-08-13T11:20:17.540' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3453, 1, N'Productos', N'ERROR', N'Evento de desarrollo 3453', CAST(N'2026-08-13T11:20:17.547' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3454, 1, N'Productos', N'CREATE', N'Evento de desarrollo 3454', CAST(N'2026-08-13T11:20:17.550' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3455, 1, N'Productos', N'SUCCESS', N'Evento de desarrollo 3455', CAST(N'2026-08-13T11:20:17.550' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3456, 12, N'Reportes', N'ACCESS', N'Evento de desarrollo 3456', CAST(N'2026-08-13T11:22:36.973' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3457, 12, N'Estadisticas', N'DENIED', N'Evento de desarrollo 3457', CAST(N'2026-08-13T11:22:36.980' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3458, 12, N'Estadisticas', N'DENIED', N'Evento de desarrollo 3458', CAST(N'2026-08-13T11:23:03.717' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3459, 12, N'Reportes', N'ACCESS', N'Evento de desarrollo 3459', CAST(N'2026-08-13T11:23:03.717' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3460, 12, N'Estadisticas', N'DENIED', N'Evento de desarrollo 3460', CAST(N'2026-08-13T11:23:27.833' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3461, 12, N'Reportes', N'ACCESS', N'Evento de desarrollo 3461', CAST(N'2026-08-13T11:23:27.833' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3462, 12, N'Productos', N'DUPLICATE', N'Evento de desarrollo 3462', CAST(N'2026-08-13T11:25:14.633' AS DateTime), NULL)
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3463, 12, N'Productos', N'DUPLICATE', N'Evento de desarrollo 3463', CAST(N'2026-08-13T11:25:14.633' AS DateTime), NULL)
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3464, 12, N'Productos', N'SUCCESS', N'Evento de desarrollo 3464', CAST(N'2026-08-13T11:25:14.637' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3465, 12, N'Productos', N'SUCCESS', N'Evento de desarrollo 3465', CAST(N'2026-08-13T11:25:14.637' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3466, 12, N'Usuarios', N'DENIED', N'Evento de desarrollo 3466', CAST(N'2026-08-13T11:26:24.557' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3467, 12, N'Roles', N'DENIED', N'Evento de desarrollo 3467', CAST(N'2026-08-13T11:26:24.557' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3468, 12, N'Usuarios', N'DENIED', N'Evento de desarrollo 3468', CAST(N'2026-08-13T11:26:26.560' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3469, 12, N'Bitacora', N'DENIED', N'Evento de desarrollo 3469', CAST(N'2026-08-13T11:26:26.563' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3470, 3, N'Reportes', N'DENIED', N'Evento de desarrollo 3470', CAST(N'2026-08-13T16:18:01.507' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3471, 1, N'Reportes', N'DENIED', N'Evento de desarrollo 3471', CAST(N'2026-08-13T16:18:01.530' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3472, 1, N'Reportes', N'ACCESS', N'Evento de desarrollo 3472', CAST(N'2026-08-13T16:18:01.577' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3473, 3, N'Estadisticas', N'DENIED', N'Evento de desarrollo 3473', CAST(N'2026-08-13T16:18:01.650' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3474, 1, N'Estadisticas', N'DENIED', N'Evento de desarrollo 3474', CAST(N'2026-08-13T16:18:01.653' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3475, 3, N'Bitacora', N'DENIED', N'Evento de desarrollo 3475', CAST(N'2026-08-13T16:18:01.687' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3476, 1, N'Bitacora', N'DENIED', N'Evento de desarrollo 3476', CAST(N'2026-08-13T16:18:01.690' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3477, 3, N'Usuarios', N'DENIED', N'Evento de desarrollo 3477', CAST(N'2026-08-13T16:18:01.740' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3478, 1, N'Usuarios', N'DENIED', N'Evento de desarrollo 3478', CAST(N'2026-08-13T16:18:01.743' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3479, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 3479', CAST(N'2026-08-13T16:18:01.750' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3480, 3, N'Roles', N'DENIED', N'Evento de desarrollo 3480', CAST(N'2026-08-13T16:18:01.773' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3481, 1, N'Roles', N'DENIED', N'Evento de desarrollo 3481', CAST(N'2026-08-13T16:18:01.780' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3482, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 3482', CAST(N'2026-08-13T16:18:01.783' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3483, 3, N'Categorias', N'DENIED', N'Evento de desarrollo 3483', CAST(N'2026-08-13T16:18:01.807' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3484, 3, N'Categorias', N'DENIED', N'Evento de desarrollo 3484', CAST(N'2026-08-13T16:18:01.870' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3485, 1, N'Categorias', N'CREATE', N'Evento de desarrollo 3485', CAST(N'2026-08-13T16:18:01.873' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3486, 1, N'Categorias', N'SUCCESS', N'Evento de desarrollo 3486', CAST(N'2026-08-13T16:18:01.880' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3487, 1, N'Categorias', N'CREATE', N'Evento de desarrollo 3487', CAST(N'2026-08-13T16:18:01.893' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3488, 1, N'Categorias', N'FAILED', N'Evento de desarrollo 3488', CAST(N'2026-08-13T16:18:01.897' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3489, 3, N'Categorias', N'DENIED', N'Evento de desarrollo 3489', CAST(N'2026-08-13T16:18:01.907' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3490, 1, N'Categorias', N'DELETE', N'Evento de desarrollo 3490', CAST(N'2026-08-13T16:18:01.910' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3491, 1, N'Categorias', N'FAILED', N'Evento de desarrollo 3491', CAST(N'2026-08-13T16:18:01.917' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3492, 1, N'Categorias', N'DELETE', N'Evento de desarrollo 3492', CAST(N'2026-08-13T16:18:01.920' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3493, 1, N'Categorias', N'FAILED', N'Evento de desarrollo 3493', CAST(N'2026-08-13T16:18:01.923' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3494, 3, N'Productos', N'DENIED', N'Evento de desarrollo 3494', CAST(N'2026-08-13T16:18:01.943' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3495, 1, N'Productos', N'CREATE', N'Evento de desarrollo 3495', CAST(N'2026-08-13T16:18:01.950' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3496, 1, N'Productos', N'SUCCESS', N'Evento de desarrollo 3496', CAST(N'2026-08-13T16:18:01.970' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3497, 1, N'Productos', N'CREATE', N'Evento de desarrollo 3497', CAST(N'2026-08-13T16:18:01.983' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3498, 1, N'Productos', N'SUCCESS', N'Evento de desarrollo 3498', CAST(N'2026-08-13T16:18:01.983' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3499, 3, N'Productos', N'DENIED', N'Evento de desarrollo 3499', CAST(N'2026-08-13T16:18:02.003' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3500, 1, N'Productos', N'DELETE', N'Evento de desarrollo 3500', CAST(N'2026-08-13T16:18:02.010' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3501, 1, N'Productos', N'FAILED', N'Evento de desarrollo 3501', CAST(N'2026-08-13T16:18:02.017' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3502, 1, N'Productos', N'DELETE', N'Evento de desarrollo 3502', CAST(N'2026-08-13T16:18:02.020' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3503, 1, N'Productos', N'FAILED', N'Evento de desarrollo 3503', CAST(N'2026-08-13T16:18:02.020' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3504, 3, N'MensajesContacto', N'DENIED', N'Evento de desarrollo 3504', CAST(N'2026-08-13T16:18:02.033' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3505, 1, N'Productos', N'CREATE', N'Evento de desarrollo 3505', CAST(N'2026-08-13T16:18:02.263' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3506, 1, N'Productos', N'FAILED', N'Evento de desarrollo 3506', CAST(N'2026-08-13T16:18:02.267' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3507, 1, N'Productos', N'CREATE', N'Evento de desarrollo 3507', CAST(N'2026-08-13T16:18:02.283' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3508, 1, N'Productos', N'ERROR', N'Evento de desarrollo 3508', CAST(N'2026-08-13T16:18:02.290' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3509, 1, N'MensajesContacto', N'UPDATE', N'Evento de desarrollo 3509', CAST(N'2026-08-13T16:18:02.360' AS DateTime), NULL)
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3510, 1, N'MensajesContacto', N'REPLY', N'Evento de desarrollo 3510', CAST(N'2026-08-13T16:18:03.600' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3511, 3, N'MensajesContacto', N'DENIED', N'Evento de desarrollo 3511', CAST(N'2026-08-13T16:18:03.630' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3512, 1, N'Seguridad', N'DENIED', N'Evento de desarrollo 3512', CAST(N'2026-08-13T16:18:03.643' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (3513, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 3513', CAST(N'2026-08-13T16:18:03.657' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4470, 12, N'Seguridad', N'DENIED', N'Evento de desarrollo 4470', CAST(N'2026-08-13T16:20:55.963' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4471, 12, N'Seguridad', N'DENIED', N'Evento de desarrollo 4471', CAST(N'2026-08-13T16:20:56.370' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4472, 12, N'Seguridad', N'DENIED', N'Evento de desarrollo 4472', CAST(N'2026-08-13T16:20:56.807' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4473, 12, N'Seguridad', N'DENIED', N'Evento de desarrollo 4473', CAST(N'2026-08-13T16:20:57.227' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4474, 12, N'Seguridad', N'DENIED', N'Evento de desarrollo 4474', CAST(N'2026-08-13T16:20:57.660' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4475, 12, N'Seguridad', N'DENIED', N'Evento de desarrollo 4475', CAST(N'2026-08-13T16:20:58.097' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4476, 12, N'Seguridad', N'DENIED', N'Evento de desarrollo 4476', CAST(N'2026-08-13T16:20:58.517' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4477, 12, N'Seguridad', N'DENIED', N'Evento de desarrollo 4477', CAST(N'2026-08-13T16:20:58.940' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4478, 12, N'Seguridad', N'DENIED', N'Evento de desarrollo 4478', CAST(N'2026-08-13T16:21:01.093' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4479, 12, N'Productos', N'DUPLICATE', N'Evento de desarrollo 4479', CAST(N'2026-08-13T16:21:23.930' AS DateTime), NULL)
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4480, 12, N'Productos', N'DUPLICATE', N'Evento de desarrollo 4480', CAST(N'2026-08-13T16:21:23.930' AS DateTime), NULL)
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4481, 12, N'Productos', N'DUPLICATE', N'Evento de desarrollo 4481', CAST(N'2026-08-13T16:21:23.930' AS DateTime), NULL)
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4482, 12, N'Productos', N'SUCCESS', N'Evento de desarrollo 4482', CAST(N'2026-08-13T16:21:23.933' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4483, 12, N'Productos', N'SUCCESS', N'Evento de desarrollo 4483', CAST(N'2026-08-13T16:21:23.933' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4484, 12, N'Productos', N'SUCCESS', N'Evento de desarrollo 4484', CAST(N'2026-08-13T16:21:23.933' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4485, 12, N'Productos', N'DUPLICATE', N'Evento de desarrollo 4485', CAST(N'2026-08-13T16:22:57.730' AS DateTime), NULL)
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4486, 12, N'Productos', N'SUCCESS', N'Evento de desarrollo 4486', CAST(N'2026-08-13T16:22:57.730' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4487, 12, N'Seguridad', N'DENIED', N'Evento de desarrollo 4487', CAST(N'2026-08-13T16:25:06.690' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4488, 3, N'Reportes', N'DENIED', N'Evento de desarrollo 4488', CAST(N'2026-08-13T16:31:03.110' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4489, 1, N'Reportes', N'DENIED', N'Evento de desarrollo 4489', CAST(N'2026-08-13T16:31:03.130' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4490, 1, N'Reportes', N'ACCESS', N'Evento de desarrollo 4490', CAST(N'2026-08-13T16:31:03.180' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4491, 3, N'Estadisticas', N'DENIED', N'Evento de desarrollo 4491', CAST(N'2026-08-13T16:31:03.260' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4492, 1, N'Estadisticas', N'DENIED', N'Evento de desarrollo 4492', CAST(N'2026-08-13T16:31:03.267' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4493, 3, N'Bitacora', N'DENIED', N'Evento de desarrollo 4493', CAST(N'2026-08-13T16:31:03.303' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4494, 1, N'Bitacora', N'DENIED', N'Evento de desarrollo 4494', CAST(N'2026-08-13T16:31:03.307' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4495, 3, N'Usuarios', N'DENIED', N'Evento de desarrollo 4495', CAST(N'2026-08-13T16:31:03.347' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4496, 1, N'Usuarios', N'DENIED', N'Evento de desarrollo 4496', CAST(N'2026-08-13T16:31:03.350' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4497, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 4497', CAST(N'2026-08-13T16:31:03.353' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4498, 3, N'Roles', N'DENIED', N'Evento de desarrollo 4498', CAST(N'2026-08-13T16:31:03.380' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4499, 1, N'Roles', N'DENIED', N'Evento de desarrollo 4499', CAST(N'2026-08-13T16:31:03.383' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4500, 1, N'Roles', N'ACCESS', N'Evento de desarrollo 4500', CAST(N'2026-08-13T16:31:03.390' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4501, 3, N'Categorias', N'DENIED', N'Evento de desarrollo 4501', CAST(N'2026-08-13T16:31:03.410' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4502, 3, N'Categorias', N'DENIED', N'Evento de desarrollo 4502', CAST(N'2026-08-13T16:31:03.463' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4503, 1, N'Categorias', N'CREATE', N'Evento de desarrollo 4503', CAST(N'2026-08-13T16:31:03.470' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4504, 1, N'Categorias', N'SUCCESS', N'Evento de desarrollo 4504', CAST(N'2026-08-13T16:31:03.477' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4505, 1, N'Categorias', N'CREATE', N'Evento de desarrollo 4505', CAST(N'2026-08-13T16:31:03.487' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4506, 1, N'Categorias', N'FAILED', N'Evento de desarrollo 4506', CAST(N'2026-08-13T16:31:03.490' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4507, 3, N'Categorias', N'DENIED', N'Evento de desarrollo 4507', CAST(N'2026-08-13T16:31:03.500' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4508, 1, N'Categorias', N'DELETE', N'Evento de desarrollo 4508', CAST(N'2026-08-13T16:31:03.503' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4509, 1, N'Categorias', N'FAILED', N'Evento de desarrollo 4509', CAST(N'2026-08-13T16:31:03.510' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4510, 1, N'Categorias', N'DELETE', N'Evento de desarrollo 4510', CAST(N'2026-08-13T16:31:03.513' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4511, 1, N'Categorias', N'FAILED', N'Evento de desarrollo 4511', CAST(N'2026-08-13T16:31:03.517' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4512, 3, N'Productos', N'DENIED', N'Evento de desarrollo 4512', CAST(N'2026-08-13T16:31:03.530' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4513, 1, N'Productos', N'CREATE', N'Evento de desarrollo 4513', CAST(N'2026-08-13T16:31:03.537' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4514, 1, N'Productos', N'SUCCESS', N'Evento de desarrollo 4514', CAST(N'2026-08-13T16:31:03.563' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4515, 1, N'Productos', N'CREATE', N'Evento de desarrollo 4515', CAST(N'2026-08-13T16:31:03.573' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4516, 1, N'Productos', N'SUCCESS', N'Evento de desarrollo 4516', CAST(N'2026-08-13T16:31:03.580' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4517, 3, N'Productos', N'DENIED', N'Evento de desarrollo 4517', CAST(N'2026-08-13T16:31:03.597' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4518, 1, N'Productos', N'DELETE', N'Evento de desarrollo 4518', CAST(N'2026-08-13T16:31:03.600' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4519, 1, N'Productos', N'FAILED', N'Evento de desarrollo 4519', CAST(N'2026-08-13T16:31:03.620' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4520, 1, N'Productos', N'DELETE', N'Evento de desarrollo 4520', CAST(N'2026-08-13T16:31:03.623' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4521, 1, N'Productos', N'FAILED', N'Evento de desarrollo 4521', CAST(N'2026-08-13T16:31:03.623' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4522, 3, N'MensajesContacto', N'DENIED', N'Evento de desarrollo 4522', CAST(N'2026-08-13T16:31:03.637' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4523, 1, N'Productos', N'CREATE', N'Evento de desarrollo 4523', CAST(N'2026-08-13T16:31:03.883' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4524, 1, N'Productos', N'FAILED', N'Evento de desarrollo 4524', CAST(N'2026-08-13T16:31:03.887' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4525, 1, N'MensajesContacto', N'UPDATE', N'Evento de desarrollo 4525', CAST(N'2026-08-13T16:31:03.963' AS DateTime), NULL)
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4526, 1, N'MensajesContacto', N'REPLY', N'Evento de desarrollo 4526', CAST(N'2026-08-13T16:31:05.233' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4527, 3, N'MensajesContacto', N'DENIED', N'Evento de desarrollo 4527', CAST(N'2026-08-13T16:31:05.253' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4528, 1, N'Seguridad', N'DENIED', N'Evento de desarrollo 4528', CAST(N'2026-08-13T16:31:05.263' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (4529, 1, N'Usuarios', N'ACCESS', N'Evento de desarrollo 4529', CAST(N'2026-08-13T16:31:05.277' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (6542, NULL, N'Login', N'LOGIN_FAILED', N'Evento de desarrollo 6542', CAST(N'2026-08-20T15:21:31.253' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8579, NULL, N'Login', N'LOGIN_FAILED', N'Evento de desarrollo 8579', CAST(N'2026-08-22T03:44:12.710' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8580, NULL, N'Login', N'LOGIN_FAILED', N'Evento de desarrollo 8580', CAST(N'2026-08-22T03:44:26.907' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8581, NULL, N'Login', N'LOGIN_FAILED', N'Evento de desarrollo 8581', CAST(N'2026-08-22T03:44:58.437' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8582, NULL, N'Login', N'LOGIN_FAILED', N'Evento de desarrollo 8582', CAST(N'2026-08-22T03:45:42.183' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8583, 12, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 8583', CAST(N'2026-08-22T03:46:03.847' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8584, 12, N'Roles', N'ACCESS', N'Evento de desarrollo 8584', CAST(N'2026-08-22T03:46:09.337' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8585, 12, N'Usuarios', N'ACCESS', N'Evento de desarrollo 8585', CAST(N'2026-08-22T03:46:09.337' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8586, NULL, N'Login', N'LOGIN_FAILED', N'Evento de desarrollo 8586', CAST(N'2026-08-22T03:50:40.107' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8587, 3034, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 8587', CAST(N'2026-08-22T03:51:59.793' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8588, 3034, N'Usuarios', N'ACCESS', N'Evento de desarrollo 8588', CAST(N'2026-08-22T03:52:07.020' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8589, 3034, N'Pedidos', N'ACCESS', N'Evento de desarrollo 8589', CAST(N'2026-08-22T03:52:09.153' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8590, 3034, N'Pedidos', N'ACCESS', N'Evento de desarrollo 8590', CAST(N'2026-08-22T03:52:27.940' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8591, 3034, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 8591', CAST(N'2026-08-22T17:59:06.470' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8592, 3034, N'Usuarios', N'ACCESS', N'Evento de desarrollo 8592', CAST(N'2026-08-22T17:59:11.567' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8593, 3034, N'Pedidos', N'ACCESS', N'Evento de desarrollo 8593', CAST(N'2026-08-22T17:59:11.580' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8594, 3034, N'Pedidos', N'ACCESS', N'Evento de desarrollo 8594', CAST(N'2026-08-22T17:59:30.260' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8595, 3034, N'Pedidos', N'ACCESS', N'Evento de desarrollo 8595', CAST(N'2026-08-22T17:59:40.037' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8596, 3034, N'Pedidos', N'ACCESS', N'Evento de desarrollo 8596', CAST(N'2026-08-22T17:59:44.363' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8597, 3034, N'Usuarios', N'ACCESS', N'Evento de desarrollo 8597', CAST(N'2026-08-22T17:59:44.370' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8598, 3034, N'Pedidos', N'ACCESS', N'Evento de desarrollo 8598', CAST(N'2026-08-22T17:59:58.633' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8599, 3034, N'Usuarios', N'ACCESS', N'Evento de desarrollo 8599', CAST(N'2026-08-22T17:59:58.633' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8600, 3034, N'Usuarios', N'ACCESS', N'Evento de desarrollo 8600', CAST(N'2026-08-22T18:00:04.837' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8601, 3034, N'Pedidos', N'ACCESS', N'Evento de desarrollo 8601', CAST(N'2026-08-22T18:00:04.837' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8602, 3034, N'Usuarios', N'ACCESS', N'Evento de desarrollo 8602', CAST(N'2026-08-22T18:00:08.080' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8603, 3034, N'Pedidos', N'ACCESS', N'Evento de desarrollo 8603', CAST(N'2026-08-22T18:00:08.080' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8604, 12, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 8604', CAST(N'2026-08-22T18:02:19.057' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8605, 12, N'Pedidos', N'ACCESS', N'Evento de desarrollo 8605', CAST(N'2026-08-22T18:02:57.820' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8606, 12, N'Roles', N'ACCESS', N'Evento de desarrollo 8606', CAST(N'2026-08-22T18:03:13.060' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8607, 12, N'Usuarios', N'ACCESS', N'Evento de desarrollo 8607', CAST(N'2026-08-22T18:03:13.060' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8608, 12, N'Permisos', N'ACCESS', N'Evento de desarrollo 8608', CAST(N'2026-08-22T18:03:16.233' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8609, 12, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 8609', CAST(N'2026-08-22T18:18:27.477' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8610, 12, N'Permisos', N'ACCESS', N'Evento de desarrollo 8610', CAST(N'2026-08-22T18:18:31.017' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8611, 3034, N'Login', N'LOGIN_SUCCESS', N'Evento de desarrollo 8611', CAST(N'2026-08-23T03:14:25.083' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8612, 3034, N'Usuarios', N'ACCESS', N'Evento de desarrollo 8612', CAST(N'2026-08-23T03:14:38.283' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8613, 3034, N'Pedidos', N'ACCESS', N'Evento de desarrollo 8613', CAST(N'2026-08-23T03:14:38.297' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8614, 3034, N'Pedidos', N'ACCESS', N'Evento de desarrollo 8614', CAST(N'2026-08-23T03:14:41.263' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8615, 3034, N'Usuarios', N'ACCESS', N'Evento de desarrollo 8615', CAST(N'2026-08-23T03:14:41.263' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8616, 3034, N'Pedidos', N'ACCESS', N'Evento de desarrollo 8616', CAST(N'2026-08-23T03:14:53.583' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8617, 3034, N'Pedidos', N'ACCESS', N'Evento de desarrollo 8617', CAST(N'2026-08-23T03:14:55.997' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8618, 3034, N'Pedidos', N'ACCESS', N'Evento de desarrollo 8618', CAST(N'2026-08-23T03:16:10.003' AS DateTime), N'127.0.0.1')
 GO
 
-INSERT [dbo].[Bitacora] ([IdBitacora], [IdUsuario], [TablaAfectada], [Operacion], [Descripcion], [FechaHora], [IpUsuario]) VALUES (8619, 3034, N'Pedidos', N'ACCESS', N'Evento de desarrollo 8619', CAST(N'2026-08-23T03:16:16.120' AS DateTime), N'127.0.0.1')
 GO
 
 SET IDENTITY_INSERT [dbo].[Bitacora] OFF
@@ -3151,64 +2598,44 @@ GO
 SET IDENTITY_INSERT [dbo].[BotIntenciones] ON
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (1, N'agradecimiento', N'¡Con mucho gusto! 😊 Estamos para ayudarte. ¿Necesitas información sobre algún producto, pedido o servicio?', 0, 0, 19, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (2, N'cancelaciones', N'❌ Para solicitar la cancelación de un pedido, te recomendamos contactar con nuestro equipo de soporte indicando el número de pedido y el motivo de la solicitud.', 0, 1, 16, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (3, N'carrito', N'🛒 Puedes agregar productos al carrito desde su página de detalle. Después puedes revisar las cantidades y continuar al proceso de compra.', 1, 0, 9, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (4, N'compra', N'🛒 Para realizar una compra, selecciona el producto que deseas, agrega la cantidad al carrito y luego continúa al proceso de checkout para completar tu pedido.', 1, 0, 8, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (5, N'contacto', N'📞 Puedes contactar a ConcreInnova mediante nuestro teléfono 8888-1111 o por correo electrónico a contacto@concreinnova.com.', 0, 0, 3, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (6, N'cotizaciones', N'📋 ConcreInnova permite solicitar cotizaciones para productos o necesidades específicas. Puedes utilizar el módulo de cotizaciones para enviar tu solicitud y recibir una respuesta.', 1, 0, 13, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (7, N'despedida', N'¡Hasta luego! 👋 Gracias por visitar ConcreInnova. Esperamos ayudarte nuevamente.', 0, 0, 20, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (8, N'devoluciones', N'↩️ Para consultas sobre devoluciones o reembolsos, contacta con nuestro equipo de soporte indicando los detalles de tu pedido para revisar tu caso.', 0, 1, 17, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (9, N'envios', N'🚚 Los tiempos de entrega pueden variar dependiendo del producto, cantidad y ubicación. Para obtener información específica sobre tu pedido, consulta sus detalles o contacta con soporte.', 0, 0, 12, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (10, N'horarios', N'🕐 Nuestro horario de atención es de lunes a viernes de 8:00 a.m. a 5:00 p.m.', 0, 0, 4, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (11, N'pagos', N'💳 En ConcreInnova puedes realizar tus pagos mediante tarjeta de crédito o débito y SINPE Móvil. El método disponible se mostrará durante el proceso de compra.', 0, 0, 2, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (12, N'pedidos', N'📦 Puedes consultar tus pedidos desde la sección ''Mis pedidos''. Allí podrás revisar la información y los detalles de las compras realizadas.', 0, 0, 10, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (13, N'personalizacion', N'🎨 Algunos productos pueden contar con opciones de personalización. Puedes revisar las características disponibles en el detalle del producto o solicitar una cotización para necesidades específicas.', 1, 0, 14, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (14, N'precios', N'💰 Los precios dependen del producto, sus características y opciones de personalización. Puedes consultar el precio directamente desde el detalle de cada producto.', 1, 0, 7, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (15, N'productos', N'🏗️ En ConcreInnova puedes encontrar productos decorativos y soluciones elaboradas en concreto. Puedes consultar nuestro catálogo para conocer los productos disponibles, sus características y precios.', 1, 0, 6, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (16, N'saludo', N'¡Hola! 👋 Soy el asistente virtual de ConcreInnova. Puedo ayudarte con información sobre productos, pedidos, pagos, cotizaciones, envíos y contacto.', 0, 0, 1, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (17, N'seguimiento', N'📦 Para consultar el estado de tu pedido, ingresa a la sección ''Mis pedidos'' de tu cuenta. Si necesitas ayuda adicional, puedes contactar a nuestro equipo de soporte.', 0, 1, 11, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (18, N'soporte', N'🛠️ Claro, puedo ayudarte. Puedes preguntarme sobre productos, pedidos, pagos, cotizaciones, envíos o información de contacto. Si tu problema requiere atención personalizada, puedes comunicarte con nuestro equipo de soporte.', 0, 1, 18, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (19, N'stock', N'📦 La disponibilidad de cada producto se muestra en su página de detalle. Si un producto no está disponible, puedes contactar con nosotros para consultar cuándo volverá a estar disponible.', 1, 0, 15, N'Activo')
 GO
 
-INSERT [dbo].[BotIntenciones] ([IdIntencion], [Codigo], [Respuesta], [SugiereProductos], [SugiereEscalamiento], [Orden], [Estado]) VALUES (20, N'ubicacion', N'📍 ConcreInnova ofrece sus servicios en Costa Rica. Para obtener información específica sobre nuestra ubicación, puedes comunicarte con nuestro equipo de atención.', 0, 0, 5, N'Activo')
 GO
 
 SET IDENTITY_INSERT [dbo].[BotIntenciones] OFF
@@ -3217,403 +2644,274 @@ GO
 SET IDENTITY_INSERT [dbo].[BotIntencionPalabras] ON
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (93, 1, N'gracias')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (94, 1, N'muchas gracias')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (95, 1, N'thank you')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (79, 2, N'cancelacion')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (78, 2, N'cancelar')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (80, 2, N'cancelar pedido')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (46, 3, N'agregar al carrito')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (44, 3, N'carrito')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (45, 3, N'carrito de compras')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (42, 4, N'como comprar')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (41, 4, N'compra')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (40, 4, N'comprar')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (43, 4, N'hacer compra')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (16, 5, N'contactar')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (15, 5, N'contacto')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (18, 5, N'correo')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (20, 5, N'correo electronico')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (19, 5, N'email')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (17, 5, N'telefono')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (63, 6, N'cotizacion')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (64, 6, N'cotizaciones')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (65, 6, N'presupuesto')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (66, 6, N'presupuestos')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (96, 7, N'adios')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (97, 7, N'chao')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (98, 7, N'hasta luego')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (81, 8, N'devolucion')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (82, 8, N'devolver')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (84, 8, N'reembolsar')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (83, 8, N'reembolso')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (60, 9, N'entrega')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (61, 9, N'entregas')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (58, 9, N'envio')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (59, 9, N'envios')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (62, 9, N'tiempo de entrega')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (23, 10, N'abierto')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (24, 10, N'atencion')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (25, 10, N'cuando atienden')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (21, 10, N'horario')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (22, 10, N'horarios')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (12, 11, N'como pagar')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (11, 11, N'formas de pago')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (9, 11, N'metodo de pago')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (10, 11, N'metodos de pago')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (7, 11, N'pago')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (8, 11, N'pagos')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (14, 11, N'sinpe')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (13, 11, N'tarjeta')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (51, 12, N'mi pedido')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (52, 12, N'mis pedidos')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (49, 12, N'orden')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (50, 12, N'ordenes')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (47, 12, N'pedido')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (48, 12, N'pedidos')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (71, 13, N'medidas')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (68, 13, N'personalizacion')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (69, 13, N'personalizado')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (70, 13, N'personalizados')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (67, 13, N'personalizar')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (72, 13, N'tamano')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (38, 14, N'costo')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (39, 14, N'costos')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (36, 14, N'cuanto cuesta')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (34, 14, N'precio')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (35, 14, N'precios')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (37, 14, N'valor')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (32, 15, N'catalogo')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (99, 15, N'maceta')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (100, 15, N'macetas')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (101, 15, N'macetero')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (102, 15, N'maceteros')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (110, 15, N'muestrame')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (109, 15, N'opciones')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (103, 15, N'planta')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (104, 15, N'plantas')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (30, 15, N'producto')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (31, 15, N'productos')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (33, 15, N'que venden')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (106, 15, N'recomendacion')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (105, 15, N'recomienda')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (107, 15, N'sugerencia')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (108, 15, N'sugerencias')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (2, 16, N'buenas')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (5, 16, N'buenas noches')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (4, 16, N'buenas tardes')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (3, 16, N'buenos dias')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (6, 16, N'hey')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (1, 16, N'hola')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (57, 17, N'donde esta mi pedido')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (53, 17, N'estado del pedido')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (54, 17, N'estado pedido')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (55, 17, N'seguimiento')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (56, 17, N'seguimiento pedido')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (90, 18, N'agente')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (91, 18, N'asesor humano')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (86, 18, N'ayuda')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (87, 18, N'ayudame')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (92, 18, N'hablar con alguien')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (88, 18, N'problema')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (89, 18, N'problemas')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (85, 18, N'soporte')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (74, 19, N'disponibilidad')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (75, 19, N'disponible')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (76, 19, N'existencias')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (77, 19, N'hay disponible')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (73, 19, N'stock')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (27, 20, N'direccion')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (28, 20, N'donde estan')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (29, 20, N'lugar')
 GO
 
-INSERT [dbo].[BotIntencionPalabras] ([IdPalabra], [IdIntencion], [PalabraClave]) VALUES (26, 20, N'ubicacion')
 GO
 
 SET IDENTITY_INSERT [dbo].[BotIntencionPalabras] OFF
 GO
 
-INSERT [dbo].[CategoriaClasificacion] ([IdCategoria], [Clasificacion]) VALUES (1, N'Macetero')
 GO
 
-INSERT [dbo].[CategoriaClasificacion] ([IdCategoria], [Clasificacion]) VALUES (2, N'Macetero')
 GO
 
-INSERT [dbo].[CategoriaClasificacion] ([IdCategoria], [Clasificacion]) VALUES (3, N'Planta')
 GO
 
-INSERT [dbo].[CategoriaClasificacion] ([IdCategoria], [Clasificacion]) VALUES (4, N'Planta')
 GO
 
 SET IDENTITY_INSERT [dbo].[Categorias] ON
 GO
 
-INSERT [dbo].[Categorias] ([IdCategoria], [NombreCategoria], [Descripcion], [Estado]) VALUES (1, N'Macetas Interior', N'Macetas decorativas para uso en interiores', N'Activo')
 GO
 
-INSERT [dbo].[Categorias] ([IdCategoria], [NombreCategoria], [Descripcion], [Estado]) VALUES (2, N'Macetas Exterior', N'Macetas resistentes para jardines y terrazas', N'Activo')
 GO
 
-INSERT [dbo].[Categorias] ([IdCategoria], [NombreCategoria], [Descripcion], [Estado]) VALUES (3, N'Plantas Interior', N'Plantas ornamentales para espacios interiores', N'Activo')
 GO
 
-INSERT [dbo].[Categorias] ([IdCategoria], [NombreCategoria], [Descripcion], [Estado]) VALUES (4, N'Plantas Exterior', N'Plantas para jardines, patios y exteriores', N'Activo')
 GO
 
 SET IDENTITY_INSERT [dbo].[Categorias] OFF
 GO
 
-INSERT [dbo].[CategoriaTipo] ([IdCategoria], [IdTipo]) VALUES (1, 1)
 GO
 
-INSERT [dbo].[CategoriaTipo] ([IdCategoria], [IdTipo]) VALUES (1, 2)
 GO
 
-INSERT [dbo].[CategoriaTipo] ([IdCategoria], [IdTipo]) VALUES (1, 3)
 GO
 
-INSERT [dbo].[CategoriaTipo] ([IdCategoria], [IdTipo]) VALUES (2, 1)
 GO
 
-INSERT [dbo].[CategoriaTipo] ([IdCategoria], [IdTipo]) VALUES (2, 2)
 GO
 
-INSERT [dbo].[CategoriaTipo] ([IdCategoria], [IdTipo]) VALUES (2, 3)
 GO
 
-INSERT [dbo].[CategoriaTipo] ([IdCategoria], [IdTipo]) VALUES (3, 1)
 GO
 
-INSERT [dbo].[CategoriaTipo] ([IdCategoria], [IdTipo]) VALUES (3, 2)
 GO
 
-INSERT [dbo].[CategoriaTipo] ([IdCategoria], [IdTipo]) VALUES (4, 1)
 GO
 
-INSERT [dbo].[CategoriaTipo] ([IdCategoria], [IdTipo]) VALUES (4, 2)
 GO
 
 SET IDENTITY_INSERT [dbo].[Chats] ON
 GO
 
-INSERT [dbo].[Chats] ([IdChat], [IdCliente], [IdUsuario], [FechaInicio], [Estado], [FechaCierre]) VALUES (2, 6, 1, CAST(N'2026-08-12T23:06:52.553' AS DateTime), N'Escalado', NULL)
 GO
 
 SET IDENTITY_INSERT [dbo].[Chats] OFF
@@ -3622,19 +2920,14 @@ GO
 SET IDENTITY_INSERT [dbo].[Clientes] ON
 GO
 
-INSERT [dbo].[Clientes] ([IdCliente], [Nombre], [Apellido], [Correo], [Telefono], [Direccion], [FechaRegistro], [Estado], [IdUsuario]) VALUES (3, N'Cliente 3', N'Desarrollo', N'cliente3@example.test', N'0000000003', N'Direccion de prueba', CAST(N'2026-07-23T09:59:40.537' AS DateTime), N'Activo', 11)
 GO
 
-INSERT [dbo].[Clientes] ([IdCliente], [Nombre], [Apellido], [Correo], [Telefono], [Direccion], [FechaRegistro], [Estado], [IdUsuario]) VALUES (6, N'Cliente 6', N'Desarrollo', N'cliente6@example.test', N'0000000006', N'Direccion de prueba', CAST(N'2026-08-12T23:06:52.553' AS DateTime), N'Activo', 12)
 GO
 
-INSERT [dbo].[Clientes] ([IdCliente], [Nombre], [Apellido], [Correo], [Telefono], [Direccion], [FechaRegistro], [Estado], [IdUsuario]) VALUES (7, N'Cliente 7', N'Desarrollo', N'cliente7@example.test', N'0000000007', N'Direccion de prueba', CAST(N'2026-08-20T10:00:16.533' AS DateTime), N'Activo', 3)
 GO
 
-INSERT [dbo].[Clientes] ([IdCliente], [Nombre], [Apellido], [Correo], [Telefono], [Direccion], [FechaRegistro], [Estado], [IdUsuario]) VALUES (8, N'Cliente 8', N'Desarrollo', N'cliente8@example.test', N'0000000008', N'Direccion de prueba', CAST(N'2026-08-20T10:00:16.533' AS DateTime), N'Activo', 6)
 GO
 
-INSERT [dbo].[Clientes] ([IdCliente], [Nombre], [Apellido], [Correo], [Telefono], [Direccion], [FechaRegistro], [Estado], [IdUsuario]) VALUES (3009, N'Cliente 3009', N'Desarrollo', N'cliente3009@example.test', N'0000003009', N'Direccion de prueba', CAST(N'2026-08-22T03:51:39.840' AS DateTime), N'Activo', 3034)
 GO
 
 SET IDENTITY_INSERT [dbo].[Clientes] OFF
@@ -3643,10 +2936,8 @@ GO
 SET IDENTITY_INSERT [dbo].[Cotizaciones] ON
 GO
 
-INSERT [dbo].[Cotizaciones] ([IdCotizacion], [IdCliente], [FechaCotizacion], [Estado], [Total], [Descripcion], [Respuesta], [FechaRespuesta], [Preferencias], [NumeroSeguimiento]) VALUES (16, 3, CAST(N'2026-07-23T15:14:03.340' AS DateTime), N'Aprobada', CAST(750000.00 AS Decimal(18, 2)), N'Descripcion de prueba 16', N'Respuesta de prueba 16', CAST(N'2026-07-23T15:15:56.370' AS DateTime), N'Preferencias de prueba', N'COT-0000000016')
 GO
 
-INSERT [dbo].[Cotizaciones] ([IdCotizacion], [IdCliente], [FechaCotizacion], [Estado], [Total], [Descripcion], [Respuesta], [FechaRespuesta], [Preferencias], [NumeroSeguimiento]) VALUES (20, 3, CAST(N'2026-07-23T18:02:18.513' AS DateTime), N'Aprobada', CAST(111.00 AS Decimal(18, 2)), N'Descripcion de prueba 20', N'Respuesta de prueba 20', CAST(N'2026-07-23T18:03:26.160' AS DateTime), N'Preferencias de prueba', N'COT-0000000020')
 GO
 
 SET IDENTITY_INSERT [dbo].[Cotizaciones] OFF
@@ -3655,28 +2946,20 @@ GO
 SET IDENTITY_INSERT [dbo].[CotizacionEstadoHistorial] ON
 GO
 
-INSERT [dbo].[CotizacionEstadoHistorial] ([IdCotizacionEstadoHistorial], [IdCotizacion], [EstadoAnterior], [EstadoNuevo], [FechaCambio]) VALUES (37, 16, NULL, N'Pendiente', CAST(N'2026-07-23T15:14:03.0000000' AS DateTime2))
 GO
 
-INSERT [dbo].[CotizacionEstadoHistorial] ([IdCotizacionEstadoHistorial], [IdCotizacion], [EstadoAnterior], [EstadoNuevo], [FechaCambio]) VALUES (38, 16, N'Pendiente', N'Respondida', CAST(N'2026-07-23T15:15:56.0000000' AS DateTime2))
 GO
 
-INSERT [dbo].[CotizacionEstadoHistorial] ([IdCotizacionEstadoHistorial], [IdCotizacion], [EstadoAnterior], [EstadoNuevo], [FechaCambio]) VALUES (39, 16, N'Respondida', N'Aceptada', CAST(N'2026-07-23T15:16:50.0000000' AS DateTime2))
 GO
 
-INSERT [dbo].[CotizacionEstadoHistorial] ([IdCotizacionEstadoHistorial], [IdCotizacion], [EstadoAnterior], [EstadoNuevo], [FechaCambio]) VALUES (40, 16, N'Aceptada', N'Aprobada', CAST(N'2026-07-23T15:18:28.0000000' AS DateTime2))
 GO
 
-INSERT [dbo].[CotizacionEstadoHistorial] ([IdCotizacionEstadoHistorial], [IdCotizacion], [EstadoAnterior], [EstadoNuevo], [FechaCambio]) VALUES (44, 20, NULL, N'Pendiente', CAST(N'2026-07-23T18:02:19.0000000' AS DateTime2))
 GO
 
-INSERT [dbo].[CotizacionEstadoHistorial] ([IdCotizacionEstadoHistorial], [IdCotizacion], [EstadoAnterior], [EstadoNuevo], [FechaCambio]) VALUES (45, 20, N'Pendiente', N'Respondida', CAST(N'2026-07-23T18:03:26.0000000' AS DateTime2))
 GO
 
-INSERT [dbo].[CotizacionEstadoHistorial] ([IdCotizacionEstadoHistorial], [IdCotizacion], [EstadoAnterior], [EstadoNuevo], [FechaCambio]) VALUES (46, 20, N'Respondida', N'Aceptada', CAST(N'2026-07-23T18:04:18.0000000' AS DateTime2))
 GO
 
-INSERT [dbo].[CotizacionEstadoHistorial] ([IdCotizacionEstadoHistorial], [IdCotizacion], [EstadoAnterior], [EstadoNuevo], [FechaCambio]) VALUES (47, 20, N'Aceptada', N'Aprobada', CAST(N'2026-07-23T18:05:30.0000000' AS DateTime2))
 GO
 
 SET IDENTITY_INSERT [dbo].[CotizacionEstadoHistorial] OFF
@@ -3685,10 +2968,8 @@ GO
 SET IDENTITY_INSERT [dbo].[CotizacionImagenes] ON
 GO
 
-INSERT [dbo].[CotizacionImagenes] ([IdCotizacionImagen], [IdCotizacion], [RutaArchivo], [NombreOriginal], [TipoContenido], [TamanoBytes], [FechaCarga]) VALUES (10, 16, N'uploads/cotizaciones/imagen-prueba-10.jpg', N'imagen-prueba-10.jpg', N'image/png', 203254, CAST(N'2026-07-23T15:14:03.360' AS DateTime))
 GO
 
-INSERT [dbo].[CotizacionImagenes] ([IdCotizacionImagen], [IdCotizacion], [RutaArchivo], [NombreOriginal], [TipoContenido], [TamanoBytes], [FechaCarga]) VALUES (11, 20, N'uploads/cotizaciones/imagen-prueba-11.jpg', N'imagen-prueba-11.jpg', N'image/png', 203254, CAST(N'2026-07-23T18:02:18.553' AS DateTime))
 GO
 
 SET IDENTITY_INSERT [dbo].[CotizacionImagenes] OFF
@@ -3697,22 +2978,16 @@ GO
 SET IDENTITY_INSERT [dbo].[CotizacionNotificaciones] ON
 GO
 
-INSERT [dbo].[CotizacionNotificaciones] ([IdCotizacionNotificacion], [IdCotizacion], [EstadoAnterior], [EstadoNuevo], [FechaCambio], [FechaEnvio], [Intentos], [UltimoIntento]) VALUES (25, 16, N'Pendiente', N'Respondida', CAST(N'2026-07-23T15:15:56.0000000' AS DateTime2), CAST(N'2026-07-23T15:15:58.0000000' AS DateTime2), 1, CAST(N'2026-07-23T15:15:58.0000000' AS DateTime2))
 GO
 
-INSERT [dbo].[CotizacionNotificaciones] ([IdCotizacionNotificacion], [IdCotizacion], [EstadoAnterior], [EstadoNuevo], [FechaCambio], [FechaEnvio], [Intentos], [UltimoIntento]) VALUES (26, 16, N'Respondida', N'Aceptada', CAST(N'2026-07-23T15:16:50.0000000' AS DateTime2), CAST(N'2026-07-23T15:16:51.0000000' AS DateTime2), 1, CAST(N'2026-07-23T15:16:51.0000000' AS DateTime2))
 GO
 
-INSERT [dbo].[CotizacionNotificaciones] ([IdCotizacionNotificacion], [IdCotizacion], [EstadoAnterior], [EstadoNuevo], [FechaCambio], [FechaEnvio], [Intentos], [UltimoIntento]) VALUES (27, 16, N'Aceptada', N'Aprobada', CAST(N'2026-07-23T15:18:28.0000000' AS DateTime2), CAST(N'2026-07-23T15:18:30.0000000' AS DateTime2), 1, CAST(N'2026-07-23T15:18:30.0000000' AS DateTime2))
 GO
 
-INSERT [dbo].[CotizacionNotificaciones] ([IdCotizacionNotificacion], [IdCotizacion], [EstadoAnterior], [EstadoNuevo], [FechaCambio], [FechaEnvio], [Intentos], [UltimoIntento]) VALUES (28, 20, N'Pendiente', N'Respondida', CAST(N'2026-07-23T18:03:26.0000000' AS DateTime2), CAST(N'2026-07-23T18:03:28.0000000' AS DateTime2), 1, CAST(N'2026-07-23T18:03:28.0000000' AS DateTime2))
 GO
 
-INSERT [dbo].[CotizacionNotificaciones] ([IdCotizacionNotificacion], [IdCotizacion], [EstadoAnterior], [EstadoNuevo], [FechaCambio], [FechaEnvio], [Intentos], [UltimoIntento]) VALUES (29, 20, N'Respondida', N'Aceptada', CAST(N'2026-07-23T18:04:18.0000000' AS DateTime2), CAST(N'2026-07-23T18:04:19.0000000' AS DateTime2), 1, CAST(N'2026-07-23T18:04:19.0000000' AS DateTime2))
 GO
 
-INSERT [dbo].[CotizacionNotificaciones] ([IdCotizacionNotificacion], [IdCotizacion], [EstadoAnterior], [EstadoNuevo], [FechaCambio], [FechaEnvio], [Intentos], [UltimoIntento]) VALUES (30, 20, N'Aceptada', N'Aprobada', CAST(N'2026-07-23T18:05:30.0000000' AS DateTime2), CAST(N'2026-07-23T18:05:31.0000000' AS DateTime2), 1, CAST(N'2026-07-23T18:05:31.0000000' AS DateTime2))
 GO
 
 SET IDENTITY_INSERT [dbo].[CotizacionNotificaciones] OFF
@@ -3721,10 +2996,8 @@ GO
 SET IDENTITY_INSERT [dbo].[DetalleCotizacion] ON
 GO
 
-INSERT [dbo].[DetalleCotizacion] ([IdDetalleCotizacion], [IdCotizacion], [IdProducto], [Cantidad], [PrecioUnitario], [Subtotal]) VALUES (13, 16, 5, 30, CAST(25000.00 AS Decimal(10, 2)), CAST(750000.00 AS Decimal(18, 2)))
 GO
 
-INSERT [dbo].[DetalleCotizacion] ([IdDetalleCotizacion], [IdCotizacion], [IdProducto], [Cantidad], [PrecioUnitario], [Subtotal]) VALUES (19, 20, 32, 1, CAST(111.00 AS Decimal(10, 2)), CAST(111.00 AS Decimal(18, 2)))
 GO
 
 SET IDENTITY_INSERT [dbo].[DetalleCotizacion] OFF
@@ -3733,19 +3006,14 @@ GO
 SET IDENTITY_INSERT [dbo].[DetallePedido] ON
 GO
 
-INSERT [dbo].[DetallePedido] ([IdDetallePedido], [IdPedido], [IdProducto], [Cantidad], [PrecioUnitario], [Subtotal], [IdVariante], [NombreVariante], [Tamano], [Material], [Color]) VALUES (6, 6, 32, 1, CAST(111.00 AS Decimal(10, 2)), CAST(111.00 AS Decimal(10, 2)), 26, N'Estandar', N'Mediano', N'No especificado', NULL)
 GO
 
-INSERT [dbo].[DetallePedido] ([IdDetallePedido], [IdPedido], [IdProducto], [Cantidad], [PrecioUnitario], [Subtotal], [IdVariante], [NombreVariante], [Tamano], [Material], [Color]) VALUES (14, 14, 21, 1, CAST(2000.00 AS Decimal(10, 2)), CAST(2000.00 AS Decimal(10, 2)), 21, N'Estandar', N'Mediano', N'No especificado', NULL)
 GO
 
-INSERT [dbo].[DetallePedido] ([IdDetallePedido], [IdPedido], [IdProducto], [Cantidad], [PrecioUnitario], [Subtotal], [IdVariante], [NombreVariante], [Tamano], [Material], [Color]) VALUES (15, 14, 28, 1, CAST(123.00 AS Decimal(10, 2)), CAST(123.00 AS Decimal(10, 2)), 22, N'Estandar', N'Mediano', N'No especificado', NULL)
 GO
 
-INSERT [dbo].[DetallePedido] ([IdDetallePedido], [IdPedido], [IdProducto], [Cantidad], [PrecioUnitario], [Subtotal], [IdVariante], [NombreVariante], [Tamano], [Material], [Color]) VALUES (16, 14, 32, 1, CAST(111.00 AS Decimal(10, 2)), CAST(111.00 AS Decimal(10, 2)), 26, N'Estandar', N'Mediano', N'No especificado', NULL)
 GO
 
-INSERT [dbo].[DetallePedido] ([IdDetallePedido], [IdPedido], [IdProducto], [Cantidad], [PrecioUnitario], [Subtotal], [IdVariante], [NombreVariante], [Tamano], [Material], [Color]) VALUES (17, 15, 5, 30, CAST(25000.00 AS Decimal(10, 2)), CAST(750000.00 AS Decimal(10, 2)), NULL, NULL, NULL, NULL, NULL)
 GO
 
 SET IDENTITY_INSERT [dbo].[DetallePedido] OFF
@@ -3754,139 +3022,96 @@ GO
 SET IDENTITY_INSERT [dbo].[InformacionEmpresa] ON
 GO
 
-INSERT [dbo].[InformacionEmpresa] ([IdInformacion], [NombreEmpresa], [Descripcion], [Correo], [Telefono], [WhatsApp], [Direccion], [Horario], [Facebook], [Instagram], [TikTok], [FechaActualizacion]) VALUES (1, N'Concre Innova', N'Diseno ecologico para espacios modernos. Seleccion botanica, asesoria de cuidado y entrega local.', N'contacto@concreinnova.com', N'+506 8888-8888', N'+506 8888-8888', N'San Miguel Oeste, Naranjo, Alajuela', N'Lunes a viernes de 8:00 a.m. a 5:00 p.m.', N'https://www.facebook.com/concreinnova', N'https://www.instagram.com/concreinnova', N'https://www.tiktok.com/@concreinnova', CAST(N'2026-08-13T10:08:08.850' AS DateTime))
 GO
 
 SET IDENTITY_INSERT [dbo].[InformacionEmpresa] OFF
 GO
 
-INSERT [dbo].[IntentosLogin] ([IdUsuario], [CantidadIntentos], [FechaUltimoIntento]) VALUES (1, 1, CAST(N'2026-07-23T10:45:47.470' AS DateTime))
 GO
 
 SET IDENTITY_INSERT [dbo].[Inventario] ON
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (1, 5, 0, 0, CAST(N'2026-07-23T15:38:48.810' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2010, 3047, 10, 2, CAST(N'2026-08-13T17:38:00.197' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2011, 3048, 6, 2, CAST(N'2026-08-13T17:38:00.197' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2012, 3049, 10, 2, CAST(N'2026-08-13T17:38:00.197' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2013, 3050, 10, 2, CAST(N'2026-08-13T17:38:00.197' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2015, 3052, 25, 2, CAST(N'2026-08-13T17:38:00.197' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2016, 3053, 14, 2, CAST(N'2026-08-13T17:38:00.197' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2017, 3054, 18, 2, CAST(N'2026-08-13T17:38:00.197' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2018, 3055, 8, 2, CAST(N'2026-08-13T17:38:00.197' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2019, 3056, 8, 2, CAST(N'2026-08-20T14:48:36.243' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2020, 1, 15, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2021, 2, 10, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2022, 3, 12, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2023, 4, 8, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2024, 6, 10, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2025, 7, 20, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2026, 8, 7, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2027, 9, 9, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2028, 10, 4, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2029, 11, 12, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2030, 12, 18, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2031, 13, 25, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2032, 14, 6, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2033, 15, 7, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2034, 16, 10, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2035, 17, 15, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2036, 18, 12, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2037, 19, 8, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2038, 20, 5, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2039, 21, 3, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2040, 22, 10, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2041, 23, 10, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2042, 24, 10, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2043, 25, 12, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2044, 26, 12, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2045, 27, 2, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2046, 28, 1, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2047, 29, 11, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2048, 30, 2, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2049, 31, 11, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
-INSERT [dbo].[Inventario] ([IdInventario], [IdProducto], [CantidadDisponible], [CantidadMinima], [FechaActualizacion]) VALUES (2050, 32, 0, 0, CAST(N'2026-08-20T10:58:25.327' AS DateTime))
 GO
 
 SET IDENTITY_INSERT [dbo].[Inventario] OFF
@@ -3895,46 +3120,32 @@ GO
 SET IDENTITY_INSERT [dbo].[MensajesChat] ON
 GO
 
-INSERT [dbo].[MensajesChat] ([IdMensaje], [IdChat], [Remitente], [Mensaje], [FechaHora]) VALUES (9, 2, N'Cliente', N'Mensaje de prueba 9', CAST(N'2026-08-12T23:06:52.560' AS DateTime))
 GO
 
-INSERT [dbo].[MensajesChat] ([IdMensaje], [IdChat], [Remitente], [Mensaje], [FechaHora]) VALUES (10, 2, N'Bot', N'Mensaje de prueba 10', CAST(N'2026-08-12T23:06:52.560' AS DateTime))
 GO
 
-INSERT [dbo].[MensajesChat] ([IdMensaje], [IdChat], [Remitente], [Mensaje], [FechaHora]) VALUES (11, 2, N'Cliente', N'Mensaje de prueba 11', CAST(N'2026-08-12T23:07:03.223' AS DateTime))
 GO
 
-INSERT [dbo].[MensajesChat] ([IdMensaje], [IdChat], [Remitente], [Mensaje], [FechaHora]) VALUES (12, 2, N'Bot', N'Mensaje de prueba 12', CAST(N'2026-08-12T23:07:03.223' AS DateTime))
 GO
 
-INSERT [dbo].[MensajesChat] ([IdMensaje], [IdChat], [Remitente], [Mensaje], [FechaHora]) VALUES (13, 2, N'Cliente', N'Mensaje de prueba 13', CAST(N'2026-08-12T23:07:19.870' AS DateTime))
 GO
 
-INSERT [dbo].[MensajesChat] ([IdMensaje], [IdChat], [Remitente], [Mensaje], [FechaHora]) VALUES (14, 2, N'Bot', N'Mensaje de prueba 14', CAST(N'2026-08-12T23:07:19.870' AS DateTime))
 GO
 
-INSERT [dbo].[MensajesChat] ([IdMensaje], [IdChat], [Remitente], [Mensaje], [FechaHora]) VALUES (15, 2, N'Bot', N'Mensaje de prueba 15', CAST(N'2026-08-12T23:07:26.787' AS DateTime))
 GO
 
-INSERT [dbo].[MensajesChat] ([IdMensaje], [IdChat], [Remitente], [Mensaje], [FechaHora]) VALUES (16, 2, N'Usuario', N'Mensaje de prueba 16', CAST(N'2026-08-12T23:08:08.580' AS DateTime))
 GO
 
-INSERT [dbo].[MensajesChat] ([IdMensaje], [IdChat], [Remitente], [Mensaje], [FechaHora]) VALUES (17, 2, N'Cliente', N'Mensaje de prueba 17', CAST(N'2026-08-12T23:08:34.390' AS DateTime))
 GO
 
-INSERT [dbo].[MensajesChat] ([IdMensaje], [IdChat], [Remitente], [Mensaje], [FechaHora]) VALUES (18, 2, N'Bot', N'Mensaje de prueba 18', CAST(N'2026-08-12T23:08:34.393' AS DateTime))
 GO
 
-INSERT [dbo].[MensajesChat] ([IdMensaje], [IdChat], [Remitente], [Mensaje], [FechaHora]) VALUES (19, 2, N'Cliente', N'Mensaje de prueba 19', CAST(N'2026-08-12T23:09:03.810' AS DateTime))
 GO
 
-INSERT [dbo].[MensajesChat] ([IdMensaje], [IdChat], [Remitente], [Mensaje], [FechaHora]) VALUES (20, 2, N'Bot', N'Mensaje de prueba 20', CAST(N'2026-08-12T23:09:03.810' AS DateTime))
 GO
 
-INSERT [dbo].[MensajesChat] ([IdMensaje], [IdChat], [Remitente], [Mensaje], [FechaHora]) VALUES (21, 2, N'Cliente', N'Mensaje de prueba 21', CAST(N'2026-08-12T23:09:18.437' AS DateTime))
 GO
 
-INSERT [dbo].[MensajesChat] ([IdMensaje], [IdChat], [Remitente], [Mensaje], [FechaHora]) VALUES (22, 2, N'Bot', N'Mensaje de prueba 22', CAST(N'2026-08-12T23:09:18.440' AS DateTime))
 GO
 
 SET IDENTITY_INSERT [dbo].[MensajesChat] OFF
@@ -3943,7 +3154,6 @@ GO
 SET IDENTITY_INSERT [dbo].[Notificaciones] ON
 GO
 
-INSERT [dbo].[Notificaciones] ([IdNotificacion], [IdUsuario], [Mensaje], [Leida], [FechaEnvio], [Tipo], [Titulo], [Enlace], [Referencia], [FechaLectura]) VALUES (2, 1, N'Notificacion de prueba 2', 0, CAST(N'2026-08-12T23:07:26.783' AS DateTime), N'Chat', N'Notificacion de desarrollo', NULL, NULL, NULL)
 GO
 
 SET IDENTITY_INSERT [dbo].[Notificaciones] OFF
@@ -3952,13 +3162,10 @@ GO
 SET IDENTITY_INSERT [dbo].[Pedidos] ON
 GO
 
-INSERT [dbo].[Pedidos] ([IdPedido], [IdCliente], [FechaPedido], [Estado], [DireccionEntrega], [Total], [IdCotizacion]) VALUES (6, 3, CAST(N'2026-07-23T09:59:40.550' AS DateTime), N'Pendiente', N'Direccion de entrega de prueba', CAST(111.00 AS Decimal(10, 2)), NULL)
 GO
 
-INSERT [dbo].[Pedidos] ([IdPedido], [IdCliente], [FechaPedido], [Estado], [DireccionEntrega], [Total], [IdCotizacion]) VALUES (14, 3, CAST(N'2026-07-23T15:11:07.363' AS DateTime), N'Pendiente', N'Direccion de entrega de prueba', CAST(2234.00 AS Decimal(10, 2)), NULL)
 GO
 
-INSERT [dbo].[Pedidos] ([IdPedido], [IdCliente], [FechaPedido], [Estado], [DireccionEntrega], [Total], [IdCotizacion]) VALUES (15, 3, CAST(N'2026-07-23T15:19:25.073' AS DateTime), N'Pendiente', N'Direccion de entrega de prueba', CAST(750000.00 AS Decimal(10, 2)), 16)
 GO
 
 SET IDENTITY_INSERT [dbo].[Pedidos] OFF
@@ -4063,142 +3270,97 @@ GO
 SET IDENTITY_INSERT [dbo].[Permisos] OFF
 GO
 
-INSERT [dbo].[PreferenciasUsuario] ([IdUsuario], [NotificacionesActivas], [NotificacionesCorreo], [Tema], [FechaActualizacion]) VALUES (1, 1, 1, N'claro', CAST(N'2026-08-13T11:19:07.400' AS DateTime))
 GO
 
-INSERT [dbo].[PreferenciasUsuario] ([IdUsuario], [NotificacionesActivas], [NotificacionesCorreo], [Tema], [FechaActualizacion]) VALUES (3, 1, 1, N'claro', CAST(N'2026-08-13T11:19:07.387' AS DateTime))
 GO
 
-INSERT [dbo].[PreferenciasUsuario] ([IdUsuario], [NotificacionesActivas], [NotificacionesCorreo], [Tema], [FechaActualizacion]) VALUES (12, 1, 1, N'claro', CAST(N'2026-08-13T11:23:29.637' AS DateTime))
 GO
 
-INSERT [dbo].[PreferenciasUsuario] ([IdUsuario], [NotificacionesActivas], [NotificacionesCorreo], [Tema], [FechaActualizacion]) VALUES (3034, 1, 1, N'claro', CAST(N'2026-08-22T18:00:03.200' AS DateTime))
 GO
 
 SET IDENTITY_INSERT [dbo].[Productos] ON
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (1, N'Maceta Cerámica Blanca 20cm', N'Maceta elegante para interiores', CAST(12500.00 AS Decimal(10, 2)), 15, N'maceta_blanca_20.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 1, N'20cm', N'Ceramica', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (2, N'Maceta Minimalista Negra', N'Diseño moderno color negro', CAST(14500.00 AS Decimal(10, 2)), 10, N'maceta_negra.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 1, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (3, N'Maceta Decorativa Gris', N'Ideal para salas y oficinas', CAST(13500.00 AS Decimal(10, 2)), 12, N'maceta_gris.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 1, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (4, N'Maceta Ovalada Blanca', N'Maceta de cerámica ovalada', CAST(18000.00 AS Decimal(10, 2)), 8, N'maceta_ovalada.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 1, N'Mediano', N'Ceramica', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (5, N'Maceta Premium Mármol', N'Acabado tipo mármol', CAST(25000.00 AS Decimal(10, 2)), 0, N'maceta_marmol.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 1, N'Mediano', N'Marmol', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (6, N'Maceta Jardín Grande', N'Maceta resistente para exterior', CAST(22000.00 AS Decimal(10, 2)), 10, N'maceta_jardin.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 2, N'Grande', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (7, N'Maceta Terracota 30cm', N'Estilo tradicional', CAST(16000.00 AS Decimal(10, 2)), 20, N'terracota_30.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 2, N'30cm', N'Terracota', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (8, N'Maceta Concreto Moderna', N'Fabricada en concreto', CAST(28000.00 AS Decimal(10, 2)), 7, N'concreto.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 2, N'Mediano', N'Concreto', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (9, N'Maceta Rectangular Terraza', N'Ideal para balcones', CAST(24000.00 AS Decimal(10, 2)), 9, N'terraza.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 2, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (10, N'Maceta XL Exterior', N'Gran capacidad para arbustos', CAST(35000.00 AS Decimal(10, 2)), 4, N'xl_exterior.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 2, N'XL', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (11, N'Monstera Deliciosa', N'Planta tropical de interior', CAST(18500.00 AS Decimal(10, 2)), 12, N'monstera.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 3, N'Mediano', N'Natural', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (12, N'Sansevieria', N'Lengua de suegra fácil de cuidar', CAST(12000.00 AS Decimal(10, 2)), 18, N'sansevieria.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 3, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (13, N'Pothos Dorado', N'Planta colgante decorativa', CAST(9500.00 AS Decimal(10, 2)), 25, N'pothos.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 3, N'Mediano', N'Natural', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (14, N'Ficus Lyrata', N'Ficus hoja de violín', CAST(32000.00 AS Decimal(10, 2)), 6, N'ficus.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 3, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (15, N'Palma Areca', N'Palma ornamental para interiores', CAST(28500.00 AS Decimal(10, 2)), 7, N'areca.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 3, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (16, N'Bugambilia', N'Planta ornamental de floración abundante', CAST(17500.00 AS Decimal(10, 2)), 10, N'bugambilia.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 4, N'Mediano', N'Natural', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (17, N'Lavanda', N'Planta aromática para jardín', CAST(11500.00 AS Decimal(10, 2)), 15, N'lavanda.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 4, N'Mediano', N'Natural', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (18, N'Rosal Rojo', N'Rosas rojas para exterior', CAST(14500.00 AS Decimal(10, 2)), 12, N'rosal.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 4, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (19, N'Hibiscus Tropical', N'Flor tropical colorida', CAST(16500.00 AS Decimal(10, 2)), 8, N'hibiscus.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 4, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (20, N'Ciprés Enano', N'Árbol ornamental compacto', CAST(30000.00 AS Decimal(10, 2)), 5, N'cipres.jpg', N'Inactivo', CAST(N'2026-06-21T19:39:38.300' AS DateTime), 4, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (21, N'test update products 2', N'test test update products', CAST(2000.00 AS Decimal(10, 2)), 3, N'text.png', N'Inactivo', CAST(N'2026-06-23T15:38:07.640' AS DateTime), 2, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (22, N'Test Imagen', N'Test Imagen', CAST(10000.00 AS Decimal(10, 2)), 10, N'Nera_test.jpg', N'Inactivo', CAST(N'2026-06-23T16:02:02.330' AS DateTime), 2, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (23, N'Plaza & Janés', N'ss', CAST(100.00 AS Decimal(10, 2)), 10, N'Nera_test.jpg', N'Inactivo', CAST(N'2026-06-23T16:05:33.510' AS DateTime), 2, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (24, N'Plaza & Janés', N'TEST', CAST(10.00 AS Decimal(10, 2)), 10, N'Nera_test.jpg', N'Inactivo', CAST(N'2026-06-23T16:10:07.627' AS DateTime), 1, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (25, N'Modernismo', N'DW', CAST(123.00 AS Decimal(10, 2)), 12, N'gelato-234x300.jpeg', N'Inactivo', CAST(N'2026-06-23T16:12:15.487' AS DateTime), 1, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (26, N'Modernismo', N'dsds', CAST(100.00 AS Decimal(10, 2)), 12, N'text.png', N'Inactivo', CAST(N'2026-06-23T16:15:00.607' AS DateTime), 1, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (27, N'Poesía', N'ewew', CAST(122.00 AS Decimal(10, 2)), 2, N'text.png', N'Inactivo', CAST(N'2026-06-23T16:18:03.083' AS DateTime), 1, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (28, N'test insert', N'ssss', CAST(123.00 AS Decimal(10, 2)), 1, N'text.png', N'Inactivo', CAST(N'2026-06-23T16:21:28.523' AS DateTime), 4, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (29, N'ssss', N'ssss', CAST(11111.00 AS Decimal(10, 2)), 11, N'text.png', N'Inactivo', CAST(N'2026-06-23T16:24:18.927' AS DateTime), 2, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (30, N'qqqq', N'qqqq', CAST(11.00 AS Decimal(10, 2)), 2, N'text.png', N'Inactivo', CAST(N'2026-06-23T16:25:53.060' AS DateTime), 1, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (31, N'Emecée', N'ee', CAST(11.00 AS Decimal(10, 2)), 11, N'text.png', N'Inactivo', CAST(N'2026-06-23T17:14:52.440' AS DateTime), 1, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (32, N'sasasa', N'sasasa', CAST(111.00 AS Decimal(10, 2)), 0, N'text.png', N'Inactivo', CAST(N'2026-06-23T17:15:59.460' AS DateTime), 4, N'Mediano', N'No especificado', NULL, N'')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (3047, N'Macetero Elder', N'Macetero alto de lineas rectas y paredes ligeramente conicas. Su silueta cuadrada estiliza pasillos y entradas, y sostiene bien plantas de porte vertical como sansevierias o palmas jovenes.', CAST(32000.00 AS Decimal(10, 2)), 10, N'images/productos/macetero-elder.jpg', N'Activo', CAST(N'2026-08-13T17:23:16.520' AS DateTime), 1, N'Pequeño', N'Concreto', 3, N'Alto 39 cm · Ancho 32 cm · Concreto · Acabado liso · Interior y exterior')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (3048, N'Psila Jumbo', N'Jardinera ovalada de gran formato, baja y muy amplia. Pensada para composiciones de varias especies en terrazas, recibidores y espacios comerciales donde se busca una sola pieza protagonista.', CAST(65000.00 AS Decimal(10, 2)), 6, N'images/productos/psila-jumbo.jpg', N'Activo', CAST(N'2026-08-13T17:23:16.520' AS DateTime), 2, N'Jumbo', N'Concreto', 2, N'Alto 26 cm · Ancho 88 cm · Concreto · Acabado liso · Ideal para composiciones')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (3049, N'Rombo', N'Macetero hexagonal de caras facetadas y textura de piedra. La geometria marcada aporta caracter sin competir con la planta, y funciona igual de bien solo o en grupos de distinta altura.', CAST(38000.00 AS Decimal(10, 2)), 10, N'images/productos/rombo.jpg', N'Activo', CAST(N'2026-08-13T17:23:16.520' AS DateTime), 1, N'Mediano', N'Concreto', 3, N'Alto 40 cm · Ancho 48 cm · Concreto · Acabado texturizado · Interior y exterior')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (3050, N'Vertical', N'Macetero alto y estrecho de perfil conico. Gana altura sin ocupar superficie, por lo que resuelve esquinas, entradas y espacios estrechos donde se busca volumen en vertical.', CAST(45000.00 AS Decimal(10, 2)), 10, N'images/productos/vertical.jpg', N'Activo', CAST(N'2026-08-13T17:23:16.520' AS DateTime), 2, N'Mediano', N'Concreto', 2, N'Alto 54 cm · Ancho 32 cm · Concreto · Acabado liso · Interior y exterior')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (3052, N'Macetero redondo', N'Macetero redondo de paredes curvas y base recogida, disponible en cinco tamanos. El formato clasico de la linea: acompana desde arbustos pequenos hasta arboles de patio segun la medida elegida.', CAST(39000.00 AS Decimal(10, 2)), 25, N'images/productos/macetero-redondo.jpg', N'Activo', CAST(N'2026-08-13T17:23:16.520' AS DateTime), 2, N'Grande', N'Concreto', 2, N'Cinco tamanos, de 45 x 50 cm a 72 x 88 cm · Concreto · Acabado liso · Interior y exterior')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (3053, N'Paila', N'Jardinera baja y amplia en acabado negro mate. Su poca altura deja la planta a la vista y funciona muy bien sobre mesas, bancas y muros bajos. Disponible en dos tamanos.', CAST(30000.00 AS Decimal(10, 2)), 14, N'images/productos/paila-pequena.jpg', N'Activo', CAST(N'2026-08-13T17:23:16.520' AS DateTime), 1, N'Mediano', N'Concreto', 3, N'Dos tamanos: 20 x 50 cm y 24 x 56 cm · Concreto · Acabado negro mate · Interior y exterior')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (3054, N'Novas', N'Macetero conico de paredes altas y textura granulada, disponible en tres tamanos. Pensado para plantas de follaje amplio que necesitan profundidad de raiz sin ocupar mucho suelo.', CAST(35000.00 AS Decimal(10, 2)), 18, N'images/productos/novas.jpg', N'Activo', CAST(N'2026-08-13T17:23:16.520' AS DateTime), 2, N'Grande', N'Concreto', 2, N'Tres tamanos: 40 x 34 cm, 52 x 36 cm y 64 x 40 cm · Concreto · Acabado texturizado · Interior y exterior')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (3055, N'Gota', N'Cuenco amplio y de poca altura, con boca generosa y perfil redondeado. Su diametro permite composiciones bajas de varias especies y luce especialmente bien centrado en una mesa o en el piso.', CAST(43000.00 AS Decimal(10, 2)), 8, N'images/productos/gota.jpg', N'Activo', CAST(N'2026-08-13T17:23:16.520' AS DateTime), 1, N'Grande', N'Concreto', 3, N'Alto 28 cm · Ancho 55 cm · Diametro 75 cm · Concreto · Acabado liso · Interior y exterior')
 GO
 
-INSERT [dbo].[Productos] ([IdProducto], [Nombre], [Descripcion], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro], [IdCategoria], [Tamano], [Material], [IdTipo], [Caracteristicas]) VALUES (3056, N'Cónico', N'Pieza conica de boca inclinada y acabado texturizado en tono terracota. El corte diagonal del borde le da movimiento y la vuelve una pieza escultorica por si misma.', CAST(50000.00 AS Decimal(10, 2)), 8, N'images/productos/conico.jpg', N'Activo', CAST(N'2026-08-13T17:24:34.257' AS DateTime), 2, N'Mediano', N'Concreto', 2, N'Alto 50 cm · Ancho 51 cm · Concreto · Acabado texturizado · Interior y exterior')
 GO
 
 SET IDENTITY_INSERT [dbo].[Productos] OFF
@@ -4207,112 +3369,76 @@ GO
 SET IDENTITY_INSERT [dbo].[ProductoVariantes] ON
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (1, 1, N'Estandar', N'20cm', N'Ceramica', CAST(12500.00 AS Decimal(18, 2)), 15, N'maceta_blanca_20.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (2, 2, N'Estandar', N'Mediano', N'No especificado', CAST(14500.00 AS Decimal(18, 2)), 10, N'maceta_negra.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (3, 3, N'Estandar', N'Mediano', N'No especificado', CAST(13500.00 AS Decimal(18, 2)), 12, N'maceta_gris.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (4, 4, N'Estandar', N'Mediano', N'Ceramica', CAST(18000.00 AS Decimal(18, 2)), 8, N'maceta_ovalada.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (5, 5, N'Estandar', N'Mediano', N'Marmol', CAST(25000.00 AS Decimal(18, 2)), 5, N'maceta_marmol.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (6, 6, N'Estandar', N'Grande', N'No especificado', CAST(22000.00 AS Decimal(18, 2)), 10, N'maceta_jardin.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (7, 7, N'Estandar', N'30cm', N'Terracota', CAST(16000.00 AS Decimal(18, 2)), 20, N'terracota_30.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (8, 8, N'Estandar', N'Mediano', N'Concreto', CAST(28000.00 AS Decimal(18, 2)), 7, N'concreto.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (9, 9, N'Estandar', N'Mediano', N'No especificado', CAST(24000.00 AS Decimal(18, 2)), 9, N'terraza.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (10, 10, N'Estandar', N'XL', N'No especificado', CAST(35000.00 AS Decimal(18, 2)), 4, N'xl_exterior.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (11, 11, N'Estandar', N'Mediano', N'Natural', CAST(18500.00 AS Decimal(18, 2)), 12, N'monstera.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (12, 12, N'Estandar', N'Mediano', N'No especificado', CAST(12000.00 AS Decimal(18, 2)), 18, N'sansevieria.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (13, 13, N'Estandar', N'Mediano', N'Natural', CAST(9500.00 AS Decimal(18, 2)), 25, N'pothos.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (14, 14, N'Estandar', N'Mediano', N'No especificado', CAST(32000.00 AS Decimal(18, 2)), 6, N'ficus.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (15, 15, N'Estandar', N'Mediano', N'No especificado', CAST(28500.00 AS Decimal(18, 2)), 7, N'areca.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (16, 16, N'Estandar', N'Mediano', N'Natural', CAST(17500.00 AS Decimal(18, 2)), 10, N'bugambilia.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (17, 17, N'Estandar', N'Mediano', N'Natural', CAST(11500.00 AS Decimal(18, 2)), 15, N'lavanda.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (18, 18, N'Estandar', N'Mediano', N'No especificado', CAST(14500.00 AS Decimal(18, 2)), 12, N'rosal.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (19, 19, N'Estandar', N'Mediano', N'No especificado', CAST(16500.00 AS Decimal(18, 2)), 8, N'hibiscus.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (20, 20, N'Estandar', N'Mediano', N'No especificado', CAST(30000.00 AS Decimal(18, 2)), 5, N'cipres.jpg', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (21, 21, N'Estandar', N'Mediano', N'No especificado', CAST(2000.00 AS Decimal(18, 2)), 3, N'text.png', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (22, 28, N'Estandar', N'Mediano', N'No especificado', CAST(123.00 AS Decimal(18, 2)), 1, N'text.png', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (23, 29, N'Estandar', N'Mediano', N'No especificado', CAST(11111.00 AS Decimal(18, 2)), 11, N'text.png', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (24, 30, N'Estandar', N'Mediano', N'No especificado', CAST(11.00 AS Decimal(18, 2)), 2, N'text.png', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (25, 31, N'Estandar', N'Mediano', N'No especificado', CAST(11.00 AS Decimal(18, 2)), 11, N'text.png', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (26, 32, N'Estandar', N'Mediano', N'No especificado', CAST(111.00 AS Decimal(18, 2)), 0, N'text.png', N'Inactivo', CAST(N'2026-07-21T12:42:31.107' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (2037, 3053, N'Mediana', N'24 x 56 cm', N'Concreto', CAST(35000.00 AS Decimal(18, 2)), 7, N'images/productos/paila-mediana.jpg', N'Activo', CAST(N'2026-08-13T17:23:16.537' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (2038, 3054, N'Grande', N'64 x 40 cm', N'Concreto', CAST(50000.00 AS Decimal(18, 2)), 5, N'images/productos/novas.jpg', N'Activo', CAST(N'2026-08-13T17:23:16.537' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (2039, 3054, N'Mediano', N'52 x 36 cm', N'Concreto', CAST(45000.00 AS Decimal(18, 2)), 6, N'images/productos/novas.jpg', N'Activo', CAST(N'2026-08-13T17:23:16.537' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (2041, 3052, N'Tamaño 1', N'72 x 88 cm', N'Concreto', CAST(100000.00 AS Decimal(18, 2)), 4, N'images/productos/macetero-redondo.jpg', N'Activo', CAST(N'2026-08-13T17:24:34.267' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (2042, 3052, N'Tamaño 2', N'63 x 72 cm', N'Concreto', CAST(70000.00 AS Decimal(18, 2)), 5, N'images/productos/macetero-redondo.jpg', N'Activo', CAST(N'2026-08-13T17:24:34.267' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (2043, 3052, N'Tamaño 3', N'58 x 68 cm', N'Concreto', CAST(60000.00 AS Decimal(18, 2)), 5, N'images/productos/macetero-redondo.jpg', N'Activo', CAST(N'2026-08-13T17:24:34.267' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (2044, 3052, N'Tamaño 4', N'48 x 56 cm', N'Concreto', CAST(50000.00 AS Decimal(18, 2)), 5, N'images/productos/macetero-redondo.jpg', N'Activo', CAST(N'2026-08-13T17:24:34.267' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (2045, 3052, N'Tamaño 5', N'45 x 50 cm', N'Concreto', CAST(39000.00 AS Decimal(18, 2)), 6, N'images/productos/macetero-redondo.jpg', N'Activo', CAST(N'2026-08-13T17:24:34.267' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (2046, 3053, N'Pequeña', N'20 x 50 cm', N'Concreto', CAST(30000.00 AS Decimal(18, 2)), 7, N'images/productos/paila-pequena.jpg', N'Activo', CAST(N'2026-08-13T17:24:34.267' AS DateTime))
 GO
 
-INSERT [dbo].[ProductoVariantes] ([IdVariante], [IdProducto], [NombreVariante], [Tamano], [Material], [Precio], [Stock], [Imagen], [Estado], [FechaRegistro]) VALUES (2047, 3054, N'Pequeño', N'40 x 34 cm', N'Concreto', CAST(35000.00 AS Decimal(18, 2)), 7, N'images/productos/novas.jpg', N'Activo', CAST(N'2026-08-13T17:24:34.267' AS DateTime))
 GO
 
 SET IDENTITY_INSERT [dbo].[ProductoVariantes] OFF
@@ -4462,10 +3588,8 @@ GO
 SET IDENTITY_INSERT [dbo].[SolicitudCotizacionProductos] ON
 GO
 
-INSERT [dbo].[SolicitudCotizacionProductos] ([IdSolicitudCotizacionProducto], [IdCotizacion], [IdProducto], [Cantidad]) VALUES (8, 16, 5, 30)
 GO
 
-INSERT [dbo].[SolicitudCotizacionProductos] ([IdSolicitudCotizacionProducto], [IdCotizacion], [IdProducto], [Cantidad]) VALUES (9, 20, 32, 1)
 GO
 
 SET IDENTITY_INSERT [dbo].[SolicitudCotizacionProductos] OFF
@@ -4474,13 +3598,10 @@ GO
 SET IDENTITY_INSERT [dbo].[TiposProducto] ON
 GO
 
-INSERT [dbo].[TiposProducto] ([IdTipo], [NombreTipo], [Descripcion], [Estado]) VALUES (1, N'Interior', N'Productos pensados para espacios interiores.', N'Activo')
 GO
 
-INSERT [dbo].[TiposProducto] ([IdTipo], [NombreTipo], [Descripcion], [Estado]) VALUES (2, N'Exterior', N'Productos pensados para espacios exteriores.', N'Activo')
 GO
 
-INSERT [dbo].[TiposProducto] ([IdTipo], [NombreTipo], [Descripcion], [Estado]) VALUES (3, N'Decorativo', N'Productos con fines decorativos.', N'Activo')
 GO
 
 SET IDENTITY_INSERT [dbo].[TiposProducto] OFF
@@ -4489,34 +3610,24 @@ GO
 SET IDENTITY_INSERT [dbo].[Usuarios] ON
 GO
 
-INSERT [dbo].[Usuarios] ([IdUsuario], [Nombre], [Apellido], [Correo], [ContrasenaHash], [Telefono], [Estado], [FechaRegistro], [IdRol]) VALUES (1, N'Usuario 1', N'Desarrollo', N'usuario1@example.test', N'71639C54BD3E9AC992003CF537B431313D816204F9764990326B4E016EEBEE99', N'0000000001', N'Activo', CAST(N'2026-06-04T15:40:24.930' AS DateTime), 1)
 GO
 
-INSERT [dbo].[Usuarios] ([IdUsuario], [Nombre], [Apellido], [Correo], [ContrasenaHash], [Telefono], [Estado], [FechaRegistro], [IdRol]) VALUES (2, N'Usuario 2', N'Desarrollo', N'usuario2@example.test', N'71639C54BD3E9AC992003CF537B431313D816204F9764990326B4E016EEBEE99', N'0000000002', N'Activo', CAST(N'2026-06-04T15:40:24.963' AS DateTime), 2)
 GO
 
-INSERT [dbo].[Usuarios] ([IdUsuario], [Nombre], [Apellido], [Correo], [ContrasenaHash], [Telefono], [Estado], [FechaRegistro], [IdRol]) VALUES (3, N'Usuario 3', N'Desarrollo', N'usuario3@example.test', N'71639C54BD3E9AC992003CF537B431313D816204F9764990326B4E016EEBEE99', N'0000000003', N'Activo', CAST(N'2026-06-04T15:40:24.990' AS DateTime), 3)
 GO
 
-INSERT [dbo].[Usuarios] ([IdUsuario], [Nombre], [Apellido], [Correo], [ContrasenaHash], [Telefono], [Estado], [FechaRegistro], [IdRol]) VALUES (4, N'Usuario 4', N'Desarrollo', N'usuario4@example.test', N'71639C54BD3E9AC992003CF537B431313D816204F9764990326B4E016EEBEE99', N'0000000004', N'Activo', CAST(N'2026-06-04T15:40:25.013' AS DateTime), 4)
 GO
 
-INSERT [dbo].[Usuarios] ([IdUsuario], [Nombre], [Apellido], [Correo], [ContrasenaHash], [Telefono], [Estado], [FechaRegistro], [IdRol]) VALUES (5, N'Usuario 5', N'Desarrollo', N'usuario5@example.test', N'71639C54BD3E9AC992003CF537B431313D816204F9764990326B4E016EEBEE99', N'0000000005', N'Activo', CAST(N'2026-06-07T14:49:24.857' AS DateTime), 4)
 GO
 
-INSERT [dbo].[Usuarios] ([IdUsuario], [Nombre], [Apellido], [Correo], [ContrasenaHash], [Telefono], [Estado], [FechaRegistro], [IdRol]) VALUES (6, N'Usuario 6', N'Desarrollo', N'usuario6@example.test', N'71639C54BD3E9AC992003CF537B431313D816204F9764990326B4E016EEBEE99', N'0000000006', N'Activo', CAST(N'2026-06-07T15:08:01.030' AS DateTime), 3)
 GO
 
-INSERT [dbo].[Usuarios] ([IdUsuario], [Nombre], [Apellido], [Correo], [ContrasenaHash], [Telefono], [Estado], [FechaRegistro], [IdRol]) VALUES (11, N'Usuario 11', N'Desarrollo', N'usuario11@example.test', N'71639C54BD3E9AC992003CF537B431313D816204F9764990326B4E016EEBEE99', N'0000000011', N'Activo', CAST(N'2026-06-11T18:09:44.280' AS DateTime), 3)
 GO
 
-INSERT [dbo].[Usuarios] ([IdUsuario], [Nombre], [Apellido], [Correo], [ContrasenaHash], [Telefono], [Estado], [FechaRegistro], [IdRol]) VALUES (12, N'Usuario 12', N'Desarrollo', N'usuario12@example.test', N'71639C54BD3E9AC992003CF537B431313D816204F9764990326B4E016EEBEE99', N'0000000012', N'Activo', CAST(N'2026-06-11T19:07:45.880' AS DateTime), 1)
 GO
 
-INSERT [dbo].[Usuarios] ([IdUsuario], [Nombre], [Apellido], [Correo], [ContrasenaHash], [Telefono], [Estado], [FechaRegistro], [IdRol]) VALUES (13, N'Usuario 13', N'Desarrollo', N'usuario13@example.test', N'71639C54BD3E9AC992003CF537B431313D816204F9764990326B4E016EEBEE99', N'0000000013', N'Activo', CAST(N'2026-06-11T19:16:33.340' AS DateTime), 2)
 GO
 
-INSERT [dbo].[Usuarios] ([IdUsuario], [Nombre], [Apellido], [Correo], [ContrasenaHash], [Telefono], [Estado], [FechaRegistro], [IdRol]) VALUES (3034, N'Usuario 3034', N'Desarrollo', N'usuario3034@example.test', N'71639C54BD3E9AC992003CF537B431313D816204F9764990326B4E016EEBEE99', N'0000003034', N'Activo', CAST(N'2026-08-22T03:51:39.837' AS DateTime), 3)
 GO
 
 SET IDENTITY_INSERT [dbo].[Usuarios] OFF
@@ -4525,10 +3636,8 @@ GO
 SET IDENTITY_INSERT [dbo].[Ventas] ON
 GO
 
-INSERT [dbo].[Ventas] ([IdVenta], [IdPedido], [FechaVenta], [MetodoPago], [EstadoPago], [Total], [FechaVencimiento], [Observaciones]) VALUES (6, 6, CAST(N'2026-07-23T09:59:40.570' AS DateTime), N'SINPE Movil', N'Pendiente', CAST(111.00 AS Decimal(10, 2)), CAST(N'2026-08-07T09:59:40.570' AS DateTime), NULL)
 GO
 
-INSERT [dbo].[Ventas] ([IdVenta], [IdPedido], [FechaVenta], [MetodoPago], [EstadoPago], [Total], [FechaVencimiento], [Observaciones]) VALUES (7, 14, CAST(N'2026-07-23T15:11:07.377' AS DateTime), N'Tarjeta', N'Pendiente', CAST(2234.00 AS Decimal(10, 2)), CAST(N'2026-08-07T15:11:07.377' AS DateTime), NULL)
 GO
 
 SET IDENTITY_INSERT [dbo].[Ventas] OFF
