@@ -81,6 +81,8 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Carrito
                     response.IdPedido = reader.GetInt32(reader.GetOrdinal("IdPedido"));
                     response.IdCliente = reader.GetInt32(reader.GetOrdinal("IdCliente"));
                     response.Total = reader.GetDecimal(reader.GetOrdinal("Total"));
+                    if (Enumerable.Range(0, reader.FieldCount).Any(i => reader.GetName(i) == "FechaPedido"))
+                        response.FechaPedido = DateTime.SpecifyKind(reader.GetDateTime(reader.GetOrdinal("FechaPedido")), DateTimeKind.Utc);
                 }
             }
 
@@ -142,7 +144,7 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Carrito
                         pedidosDict[idPedido] = new PedidoUsuarioDto
                         {
                             IdPedido = idPedido,
-                            FechaPedido = reader.GetDateTime(reader.GetOrdinal("FechaPedido")),
+                            FechaPedido = DateTime.SpecifyKind(reader.GetDateTime(reader.GetOrdinal("FechaPedido")), DateTimeKind.Utc),
                             Estado = reader.GetString(reader.GetOrdinal("Estado")),
                             DireccionEntrega = reader.GetString(reader.GetOrdinal("DireccionEntrega")),
                             MetodoPago = GetOptionalString(reader, "MetodoPago"),

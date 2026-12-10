@@ -81,6 +81,7 @@ namespace Concre_Innova_API.Application.Services
         {
             "FACTURA_ACTUALIZADA" => "El estado de la factura se actualizó correctamente.",
             "FACTURA_NO_ENCONTRADA" => "La factura indicada no existe.",
+            "PEDIDO_CANCELADO" => "Un pedido cancelado solo puede tener una factura anulada.",
             "ESTADO_INVALIDO" => "El estado de cobro indicado no es válido.",
             _ => "No fue posible actualizar la factura."
         };

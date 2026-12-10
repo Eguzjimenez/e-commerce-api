@@ -229,7 +229,7 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Facturas
         private static DateTime? Fecha(SqlDataReader reader, string columna)
         {
             var i = reader.GetOrdinal(columna);
-            return reader.IsDBNull(i) ? null : reader.GetDateTime(i);
+            return reader.IsDBNull(i) ? null : DateTime.SpecifyKind(reader.GetDateTime(i), DateTimeKind.Utc);
         }
     }
 }

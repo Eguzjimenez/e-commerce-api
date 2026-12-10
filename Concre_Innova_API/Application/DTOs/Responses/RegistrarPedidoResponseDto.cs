@@ -7,5 +7,6 @@ namespace Concre_Innova_API.Application.DTOs.Responses
         public int? IdPedido { get; set; }
         public int? IdCliente { get; set; }
         public decimal? Total { get; set; }
+        public DateTime? FechaPedido { get; set; }
     }
 }

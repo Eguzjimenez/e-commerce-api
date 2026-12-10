@@ -294,13 +294,13 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Notificaciones
         private static DateTime GetDateTime(SqlDataReader reader, string columnName)
         {
             var ordinal = reader.GetOrdinal(columnName);
-            return reader.IsDBNull(ordinal) ? DateTime.MinValue : reader.GetDateTime(ordinal);
+            return reader.IsDBNull(ordinal) ? DateTime.MinValue : DateTime.SpecifyKind(reader.GetDateTime(ordinal), DateTimeKind.Utc);
         }
 
         private static DateTime? GetNullableDateTime(SqlDataReader reader, string columnName)
         {
             var ordinal = reader.GetOrdinal(columnName);
-            return reader.IsDBNull(ordinal) ? null : reader.GetDateTime(ordinal);
+            return reader.IsDBNull(ordinal) ? null : DateTime.SpecifyKind(reader.GetDateTime(ordinal), DateTimeKind.Utc);
         }
     }
 }

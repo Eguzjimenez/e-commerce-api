@@ -48,7 +48,7 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Pedidos
                 pedidos.Add(new PedidoAdminResponseDto
                 {
                     IdPedido = reader.GetInt32(reader.GetOrdinal("IdPedido")),
-                    FechaPedido = reader.GetDateTime(reader.GetOrdinal("FechaPedido")),
+                    FechaPedido = DateTime.SpecifyKind(reader.GetDateTime(reader.GetOrdinal("FechaPedido")), DateTimeKind.Utc),
                     Estado = reader.GetString(reader.GetOrdinal("Estado")),
                     DireccionEntrega = reader.GetString(reader.GetOrdinal("DireccionEntrega")),
                     Total = reader.GetDecimal(reader.GetOrdinal("Total")),
@@ -92,7 +92,7 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Pedidos
             var detallePedido = new PedidoAdminDetalleResponseDto
             {
                 IdPedido = reader.GetInt32(reader.GetOrdinal("IdPedido")),
-                FechaPedido = reader.GetDateTime(reader.GetOrdinal("FechaPedido")),
+                FechaPedido = DateTime.SpecifyKind(reader.GetDateTime(reader.GetOrdinal("FechaPedido")), DateTimeKind.Utc),
                 Estado = reader.GetString(reader.GetOrdinal("Estado")),
                 DireccionEntrega = reader.GetString(reader.GetOrdinal("DireccionEntrega")),
                 Total = reader.GetDecimal(reader.GetOrdinal("Total")),

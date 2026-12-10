@@ -162,6 +162,7 @@ namespace Concre_Innova_API.Application.Services
         private static string Traducir(string? codigo, bool exitoso) => codigo switch
         {
             "PEDIDO_REGISTRADO" => "Tu pedido fue registrado correctamente.",
+            "VARIANTE_REQUERIDA" => "Selecciona una presentación del producto desde el catálogo antes de comprar.",
             "STOCK_INSUFICIENTE" =>
                 "Uno o más productos ya no tienen existencias suficientes. Revisa tu carrito e inténtalo de nuevo.",
             _ => exitoso

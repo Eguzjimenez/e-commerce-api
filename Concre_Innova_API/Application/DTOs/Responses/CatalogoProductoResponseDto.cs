@@ -6,6 +6,8 @@ namespace Concre_Innova_API.Application.DTOs.Responses
         public string Nombre { get; set; } = string.Empty;
         public string Descripcion { get; set; } = string.Empty;
         public decimal Precio { get; set; }
+        public bool TieneVariantes { get; set; }
+        public decimal? PrecioDesde { get; set; }
         public string Imagen { get; set; } = string.Empty;
         public int IdCategoria { get; set; }
         public string NombreCategoria { get; set; } = string.Empty;

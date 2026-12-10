@@ -15,7 +15,7 @@ namespace Concre_Innova_API.Domain.Constants
             { Pagada, Pendiente, EnVerificacion, Anulada };
 
         public static readonly string[] FiltrosEstado =
-            { "pagada", "pendiente", "vencida", "revision" };
+            { "pagada", "pendiente", "vencida", "revision", "anulada" };
 
         public const int MaximoCaracteresObservaciones = 400;
 

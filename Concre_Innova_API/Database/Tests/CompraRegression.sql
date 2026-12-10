@@ -1,0 +1,30 @@
+SET NOCOUNT ON;
+INSERT dbo.Usuarios VALUES(1,'QA','Compra','qa@example.test','00000000','Activo');
+INSERT dbo.Productos VALUES(1,'Novas',35000,7,'Activo','Grande','Concreto','qa.png',1,1);
+INSERT dbo.ProductoVariantes VALUES(1,1,'Pequeño','40 cm','Concreto',35000,7,'qa.png','Activo');
+DECLARE @Items dbo.TVP_PedidoItem;
+INSERT @Items VALUES(1,NULL,NULL,NULL,NULL,NULL,1);
+-- Execute directly: SQL Server cannot ROLLBACK inside INSERT EXEC.
+EXEC dbo.SP_RegistrarPedido 1,'PRUEBA QA NO ENTREGAR','Efectivo contra entrega',@Items;
+IF EXISTS(SELECT 1 FROM dbo.Pedidos) THROW 52000,'Rejected order persisted',1;
+DELETE @Items;
+INSERT @Items VALUES(1,1,'Pequeño','40 cm','Concreto',NULL,1);
+CREATE TABLE #Registered(Exitoso INT,Mensaje VARCHAR(MAX),IdPedido INT,IdCliente INT,Total DECIMAL(10,2),FechaPedido DATETIME);
+INSERT #Registered EXEC dbo.SP_RegistrarPedido 1,'PRUEBA QA NO ENTREGAR','Efectivo contra entrega',@Items;
+IF NOT EXISTS(SELECT 1 FROM #Registered WHERE Exitoso=1 AND Total=35000 AND FechaPedido IS NOT NULL) THROW 52000,'Variant order failed',1;
+IF (SELECT Stock FROM dbo.ProductoVariantes WHERE IdVariante=1)<>6 THROW 52000,'Variant stock not reserved',1;
+DECLARE @IdPedido INT=(SELECT IdPedido FROM #Registered);
+CREATE TABLE #Cancel(Exitoso INT,Mensaje VARCHAR(MAX));
+INSERT #Cancel EXEC dbo.SP_CancelarPedido @IdPedido,1;
+IF NOT EXISTS(SELECT 1 FROM #Cancel WHERE Exitoso=1) THROW 52000,'Cancellation failed',1;
+IF (SELECT Stock FROM dbo.ProductoVariantes WHERE IdVariante=1)<>7 THROW 52000,'Variant stock not restored',1;
+IF (SELECT EstadoPago FROM dbo.Ventas WHERE IdPedido=@IdPedido)<>'Anulada' THROW 52000,'Cancellation did not void invoice',1;
+CREATE TABLE #Invoices(IdVenta INT,IdPedido INT,FechaVenta DATETIME,FechaVencimiento DATETIME,MetodoPago VARCHAR(50),EstadoPago VARCHAR(30),Total DECIMAL(10,2),Observaciones VARCHAR(400),EstadoPedido VARCHAR(50),IdCliente INT,Cliente VARCHAR(201),CorreoCliente VARCHAR(150),TotalPagos INT,MontoPagado DECIMAL(38,2),EstadoFactura VARCHAR(30),DiasParaVencer INT,TotalItems INT,TotalPagadas INT,TotalPendientes INT,TotalVencidas INT,TotalEnRevision INT,MontoPorCobrar DECIMAL(38,2));
+INSERT #Invoices EXEC dbo.SP_ObtenerFacturasAdmin @Estado='anulada';
+IF NOT EXISTS(SELECT 1 FROM #Invoices WHERE EstadoFactura='anulada' AND MontoPorCobrar=0) THROW 52000,'Void invoice included in receivables',1;
+DECLARE @IdVenta INT=(SELECT IdVenta FROM #Invoices);
+CREATE TABLE #Change(Codigo INT,Mensaje VARCHAR(MAX));
+INSERT #Change EXEC dbo.SP_ActualizarEstadoFactura @IdVenta,'Pagada',NULL,1;
+IF NOT EXISTS(SELECT 1 FROM #Change WHERE Codigo=0 AND Mensaje='PEDIDO_CANCELADO') THROW 52000,'Cancelled invoice could be marked paid',1;
+PRINT 'PASS: missing variant, order timestamp, variant price, reserve/restore stock, cancellation voids invoice, void filter and zero receivables, cancelled payment blocked.';
+GO
