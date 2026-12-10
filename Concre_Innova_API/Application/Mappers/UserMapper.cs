@@ -19,19 +19,10 @@ namespace Concre_Innova_API.Application.Mappers
             };
         }
 
-        public static User ToUser(this UpdateUserRequest request)
+        public static User ToUser(this UpdateUserRequest request) => new User
         {
-            return new User
-            {
-                IdUsuario = request.IdUsuario,
-                Nombre = request.Nombre,
-                Apellido = request.Apellido,
-                Correo = request.Correo?.Trim(),
-                Contrasena = request.Contrasena,
-                Telefono = request.Telefono?.Trim(),
-                IdRol = request.IdRol
-            };
-        }
-
+            IdUsuario = request.IdUsuario,
+            IdRol = request.IdRol
+        };
     }
 }

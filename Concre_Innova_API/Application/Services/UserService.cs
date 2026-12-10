@@ -128,9 +128,9 @@ namespace Concre_Innova_API.Application.Services
             return _userRepository.InsertUserAsync(user);
         }
 
-        public Task<User> UpdateUserAsync(User user)
+        public Task<User> UpdateUserAsync(User user, int actorId)
         {
-            return _userRepository.UpdateUserAsync(user);
+            return _userRepository.UpdateUserAsync(user, actorId);
         }
 
         public async Task<UpdateUserInfoResponseDto> UpdateUserInfoAsync(UpdateUserInfoRequest request)
@@ -156,9 +156,9 @@ namespace Concre_Innova_API.Application.Services
             return result;
         }
 
-        public Task<User> DeactivateUserAsync(int idUsuario)
+        public Task<User> DeactivateUserAsync(int idUsuario, int actorId)
         {
-            return _userRepository.DeactivateUserAsync(idUsuario);
+            return _userRepository.DeactivateUserAsync(idUsuario, actorId);
         }
 
         private static IEnumerable<Claim> CreateLoginClaims(UserLogin user)

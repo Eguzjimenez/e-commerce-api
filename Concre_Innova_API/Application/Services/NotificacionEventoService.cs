@@ -107,7 +107,7 @@ namespace Concre_Innova_API.Application.Services
                     IdUsuario = idUsuario,
                     Tipo = NotificacionTipos.Chat,
                     Titulo = "Respuesta del equipo de soporte",
-                    Mensaje = Normalizar(mensaje, "Recibiste una respuesta en tu conversacion."),
+                    Mensaje = "Recibiste una respuesta. Abre tu conversación para leerla.",
                     Referencia = idChat
                 },
                 $"chat {idChat}",

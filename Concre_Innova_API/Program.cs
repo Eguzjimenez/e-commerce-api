@@ -109,15 +109,20 @@ if (!app.Environment.IsDevelopment())
 
 app.UseManejoDeErrores();
 app.UseCors("AllowReactLocal");
-app.UseAuthentication();
-app.UseRateLimiter();
-app.UseAuthorization();
 app.Use(async (context, next) =>
 {
+    if (context.Request.Path.StartsWithSegments("/api"))
+    {
+        context.Response.Headers.CacheControl = "no-store";
+        context.Response.Headers.Pragma = "no-cache";
+    }
     context.Response.Headers.XContentTypeOptions = "nosniff";
     context.Response.Headers["Referrer-Policy"] = "no-referrer";
     await next();
 });
+app.UseAuthentication();
+app.UseRateLimiter();
+app.UseAuthorization();
 app.UseWhen(context => !Concre_Innova_API.Controllers.PrivateFilesController.IsPrivatePath(context.Request.Path),
     publicFiles => publicFiles.UseStaticFiles(new StaticFileOptions {
         FileProvider = new Concre_Innova_API.Infrastructure.Files.PublicFilesProvider(

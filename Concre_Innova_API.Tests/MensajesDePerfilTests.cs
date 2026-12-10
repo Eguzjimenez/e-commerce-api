@@ -91,7 +91,7 @@ public class MensajesDePerfilTests
         public Task<UserInfoResponseDto?> GetUserInfoAsync(int idUsuario) => Task.FromResult<UserInfoResponseDto?>(new() { Correo = "actual@example.test" });
         public Task<User> RegistrarClienteAsync(RegisterClientRequest request) => throw new NotSupportedException();
         public Task<User> InsertUserAsync(User user) => throw new NotSupportedException();
-        public Task<User> UpdateUserAsync(User user) => throw new NotSupportedException();
-        public Task<User> DeactivateUserAsync(int idUsuario) => throw new NotSupportedException();
+        public Task<User> UpdateUserAsync(User user, int actorId) => throw new NotSupportedException();
+        public Task<User> DeactivateUserAsync(int idUsuario, int actorId) => throw new NotSupportedException();
     }
 }

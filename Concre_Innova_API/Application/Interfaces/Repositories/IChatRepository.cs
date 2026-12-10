@@ -4,6 +4,8 @@ namespace Concre_Innova_API.Application.Interfaces.Repositories
 {
     public interface IChatRepository
     {
+        Task<bool> PuedeAtenderAsync(int idChat, bool activo, CancellationToken cancellationToken);
+
         Task<int?> ObtenerOCrearChatAsync(int idUsuario, CancellationToken cancellationToken);
 
         Task<ChatMensajeResponseDto?> RegistrarMensajeAsync(

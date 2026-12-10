@@ -30,11 +30,13 @@ namespace Concre_Innova_API.Application.Services
             return _chatRepository.ObtenerChatsAdminAsync(estado, cancellationToken);
         }
 
-        public Task<IReadOnlyList<ChatMensajeResponseDto>> ObtenerMensajesAsync(
+        public async Task<IReadOnlyList<ChatMensajeResponseDto>> ObtenerMensajesAsync(
             int idChat,
             CancellationToken cancellationToken)
         {
-            return _chatRepository.ObtenerMensajesAsync(idChat, cancellationToken);
+            if (!await _chatRepository.PuedeAtenderAsync(idChat, false, cancellationToken))
+                return Array.Empty<ChatMensajeResponseDto>();
+            return await _chatRepository.ObtenerMensajesAsync(idChat, cancellationToken);
         }
 
         public async Task<ChatMensajeResponseDto?> ResponderAsync(
@@ -45,6 +47,8 @@ namespace Concre_Innova_API.Application.Services
             var mensajeValidacion = _chatRequestValidator.ValidateMensaje(request);
             if (mensajeValidacion is not null)
                 return null;
+
+            if (!await _chatRepository.PuedeAtenderAsync(idChat, true, cancellationToken)) return null;
 
             var mensaje = await _chatRepository.RegistrarMensajeAsync(
                 idChat,
@@ -67,7 +71,7 @@ namespace Concre_Innova_API.Application.Services
             int idChat,
             CancellationToken cancellationToken)
         {
-            if (idChat <= 0)
+            if (idChat <= 0 || !await _chatRepository.PuedeAtenderAsync(idChat, true, cancellationToken))
             {
                 return new ChatOperacionResponseDto
                 {

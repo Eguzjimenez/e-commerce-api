@@ -34,25 +34,7 @@ namespace Concre_Innova_API.Application.Validators
         {
             if (request == null || request.IdUsuario <= 0)
                 return "La información del usuario es requerida.";
-
-            if (string.IsNullOrWhiteSpace(request.Nombre) ||
-                string.IsNullOrWhiteSpace(request.Apellido) ||
-                string.IsNullOrWhiteSpace(request.Correo) ||
-                string.IsNullOrWhiteSpace(request.Telefono) ||
-                request.IdRol <= 0)
-            {
-                return "Nombre, apellido, correo, teléfono e IdRol son requeridos.";
-            }
-
-            if (!EmailAddressValidator.IsValid(request.Correo))
-                return "El formato del correo no es válido.";
-
-            if (!PhoneNumberValidator.IsValid(request.Telefono))
-                return "El teléfono debe contener entre 8 y 15 digitos.";
-
-            return string.IsNullOrWhiteSpace(request.Contrasena)
-                ? null
-                : PasswordPolicyValidator.GetValidationMessage(request.Contrasena);
+            return request.IdRol is >= 1 and <= 4 ? null : "El rol indicado no es válido.";
         }
     }
 }

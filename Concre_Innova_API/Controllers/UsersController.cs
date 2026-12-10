@@ -97,12 +97,10 @@ namespace Concre_Innova_API.Controllers
                 return Unauthorized(new { message = "Debe iniciar sesión para acceder a este recurso." });
 
             // Permitir que el usuario vea su propia información
-            // O que un admin vea cualquier información
+            // Los datos personales completos pertenecen únicamente a su titular.
             bool isOwnProfile = userContext.UserId.Value == idUsuario;
-            bool isAdmin = userContext.RoleId.HasValue && 
-                           await _permissionService.RoleHasPermissionAsync(userContext.RoleId.Value, PermissionCodes.UsuariosVer);
 
-            if (!isOwnProfile && !isAdmin)
+            if (!isOwnProfile)
             {
                 await _auditService.RecordAsync(
                     userContext,
@@ -157,28 +155,8 @@ namespace Concre_Innova_API.Controllers
             if (denied != null)
                 return denied;
 
-            var validationMessage = _validator.ValidateCreate(request);
-            if (validationMessage != null)
-                return BadRequest(new { message = validationMessage });
-
-            var user = request.ToUser();
-            var result = await _userService.InsertUserAsync(user);
-
-            if (result == null)
-                return StatusCode(500, "Error creating user");
-
-            if (result.Codigo == 1)
-            {
-                await _auditService.RecordAsync(
-                    userContext,
-                    "Usuarios",
-                    "CREATE",
-                    $"Creacion del usuario {result.IdUsuario} con rol {request.IdRol}.");
-
-                return CreatedAtAction(nameof(GetUserDetail), new { idUsuario = result.IdUsuario }, result);
-            }
-
-            return BadRequest(result.Mensaje);
+            return StatusCode(StatusCodes.Status403Forbidden,
+                new { message = "Cada persona debe registrar su propia cuenta y contraseña. Luego puede asignarse su rol." });
         }
 
         [HttpPut("UpdateUser")]
@@ -193,8 +171,11 @@ namespace Concre_Innova_API.Controllers
             if (validationMessage != null)
                 return BadRequest(new { message = validationMessage });
 
+            if (userContext.UserId == request.IdUsuario)
+                return BadRequest(new { message = "No puedes modificar tu propio rol o estado." });
+
             var user = request.ToUser();
-            var result = await _userService.UpdateUserAsync(user);
+            var result = await _userService.UpdateUserAsync(user, userContext.UserId!.Value);
 
             if (result == null)
                 return StatusCode(500, "Error updating user");
@@ -226,12 +207,10 @@ namespace Concre_Innova_API.Controllers
                 return BadRequest(new { message = "Datos de solicitud inválidos." });
 
             // Permitir que el usuario actualice su propia información
-            // O que un admin actualice cualquier información
+            // La administración de roles no autoriza cambiar datos personales.
             bool isOwnProfile = userContext.UserId.Value == request.IdUsuario;
-            bool isAdmin = userContext.RoleId.HasValue && 
-                           await _permissionService.RoleHasPermissionAsync(userContext.RoleId.Value, PermissionCodes.UsuariosActualizar);
 
-            if (!isOwnProfile && !isAdmin)
+            if (!isOwnProfile)
             {
                 await _auditService.RecordAsync(
                     userContext,
@@ -271,7 +250,10 @@ namespace Concre_Innova_API.Controllers
             if (denied != null)
                 return denied;
 
-            var result = await _userService.DeactivateUserAsync(idUsuario);
+            if (userContext.UserId == idUsuario)
+                return BadRequest(new { message = "No puedes inactivar tu propia cuenta." });
+
+            var result = await _userService.DeactivateUserAsync(idUsuario, userContext.UserId!.Value);
 
             if (result == null)
                 return StatusCode(500, "Error deactivating user");

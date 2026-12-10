@@ -88,23 +88,8 @@ namespace Concre_Innova_API.Controllers
             if (!userContext.IsAuthenticated)
                 return Unauthorized(new { message = "Debe iniciar sesión para registrar auditoria." });
 
-            if (request == null)
-                return BadRequest();
-
-            var ip = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "Desconocida";
-
-            var result = await _bitacoraService.InsertBitacoraAsync(
-                request.IdUsuario,
-                request.TablaAfectada  ?? string.Empty,
-                request.Operacion      ?? string.Empty,
-                request.Descripcion    ?? string.Empty,
-                ip
-            );
-
-            if (result.Codigo == 1)
-                return Ok(result);
-
-            return BadRequest(result.Mensaje);
+            return StatusCode(StatusCodes.Status403Forbidden,
+                new { message = "La auditoría de operaciones se genera exclusivamente en el servidor." });
         }
 
         private async Task<ActionResult?> RequirePermissionAsync(

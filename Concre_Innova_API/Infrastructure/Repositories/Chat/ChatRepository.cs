@@ -16,6 +16,16 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Chat
             _connectionFactory = connectionFactory;
         }
 
+        public async Task<bool> PuedeAtenderAsync(int idChat, bool activo, CancellationToken cancellationToken)
+        {
+            await using var conn = _connectionFactory.CreateConnection();
+            await using var cmd = new SqlCommand("SELECT COUNT(*) FROM dbo.Chats WHERE IdChat=@IdChat AND CompartidaConSoporte=1 AND (@Activo=0 OR Estado='Escalado')", conn);
+            cmd.Parameters.Add("@IdChat", SqlDbType.Int).Value = idChat;
+            cmd.Parameters.Add("@Activo", SqlDbType.Bit).Value = activo;
+            await conn.OpenAsync(cancellationToken);
+            return Convert.ToInt32(await cmd.ExecuteScalarAsync(cancellationToken)) == 1;
+        }
+
         public async Task<int?> ObtenerOCrearChatAsync(
             int idUsuario,
             CancellationToken cancellationToken)

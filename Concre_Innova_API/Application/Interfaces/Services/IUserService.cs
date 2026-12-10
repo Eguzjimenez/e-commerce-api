@@ -32,10 +32,10 @@ namespace Concre_Innova_API.Application.Interfaces.Services
 
         Task<User> InsertUserAsync(User user);
 
-        Task<User> UpdateUserAsync(User user);
+        Task<User> UpdateUserAsync(User user, int actorId);
 
         Task<UpdateUserInfoResponseDto> UpdateUserInfoAsync(UpdateUserInfoRequest request);
 
-        Task<User> DeactivateUserAsync(int idUsuario);
+        Task<User> DeactivateUserAsync(int idUsuario, int actorId);
     }
 }

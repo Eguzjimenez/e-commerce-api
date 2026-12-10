@@ -18,47 +18,20 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Users
             _connectionFactory = connectionFactory;
         }
 
-        public async Task<User> UpdateUserAsync(User user)
+        public Task<User> UpdateUserAsync(User user, int actorId) => ChangeRoleAsync(user.IdUsuario ?? 0, user.IdRol ?? 0, actorId);
+
+        private async Task<User> ChangeRoleAsync(int idUsuario, int idRol, int actorId)
         {
-            var result = new User();
-
             await using var conn = _connectionFactory.CreateConnection();
-            await using var cmd = new SqlCommand("SP_ActualizarUsuario", conn)
-            {
-                CommandType = CommandType.StoredProcedure
-            };
-
-            cmd.Parameters.AddWithValue("@IdUsuario", user.IdUsuario ?? 0);
-            cmd.Parameters.AddWithValue("@Nombre", user.Nombre ?? string.Empty);
-            cmd.Parameters.AddWithValue("@Apellido", user.Apellido ?? string.Empty);
-            cmd.Parameters.AddWithValue("@Correo", user.Correo ?? string.Empty);
-            // If Contrasena is null or empty, pass DBNull to allow SP to skip password update
-            if (string.IsNullOrEmpty(user.Contrasena))
-                cmd.Parameters.AddWithValue("@Contrasena", DBNull.Value);
-            else
-                cmd.Parameters.AddWithValue("@Contrasena", PasswordHashing.Hash(user.Contrasena));
-
-            cmd.Parameters.AddWithValue("@Telefono", user.Telefono ?? string.Empty);
-            cmd.Parameters.AddWithValue("@IdRol", user.IdRol ?? 0);
-
+            await using var cmd = new SqlCommand("SP_AdministrarRolUsuario", conn) { CommandType = CommandType.StoredProcedure };
+            cmd.Parameters.Add("@IdUsuario", SqlDbType.Int).Value = idUsuario;
+            cmd.Parameters.Add("@IdRol", SqlDbType.Int).Value = idRol;
+            cmd.Parameters.Add("@ActorId", SqlDbType.Int).Value = actorId;
             await conn.OpenAsync();
-
-            try
-            {
-                await using var reader = await cmd.ExecuteReaderAsync();
-                if (await reader.ReadAsync())
-                {
-                    result.Codigo = reader.GetInt32(reader.GetOrdinal("Codigo"));
-                    result.Mensaje = result.Codigo < 0 ? "No fue posible completar la operación." : reader.GetString(reader.GetOrdinal("Mensaje"));
-                }
-            }
-            catch (Exception)
-            {
-                result.Codigo = -1;
-                throw;
-            }
-
-            return result;
+            await using var reader = await cmd.ExecuteReaderAsync();
+            if (!await reader.ReadAsync()) return new User { Codigo = 0, Mensaje = "No fue posible actualizar el rol." };
+            return new User { Codigo = reader.GetInt32(reader.GetOrdinal("Codigo")),
+                Mensaje = reader.GetString(reader.GetOrdinal("Mensaje")), IdUsuario = idUsuario };
         }
 
         public async Task<UpdateUserInfoResponseDto> UpdateUserInfoAsync(UpdateUserInfoRequest request)
@@ -361,38 +334,7 @@ namespace Concre_Innova_API.Infrastructure.Repositories.Users
             };
         }
 
-        public async Task<User> DeactivateUserAsync(int idUsuario)
-        {
-            var result = new User();
-
-            await using var conn = _connectionFactory.CreateConnection();
-            await using var cmd = new SqlCommand("SP_DesactivarUsuario", conn)
-            {
-                CommandType = CommandType.StoredProcedure
-            };
-
-            cmd.Parameters.AddWithValue("@IdUsuario", idUsuario);
-
-            await conn.OpenAsync();
-
-            try
-            {
-                await using var reader = await cmd.ExecuteReaderAsync();
-                if (await reader.ReadAsync())
-                {
-                    result.Codigo = reader.GetInt32(reader.GetOrdinal("Codigo"));
-                    result.Mensaje = result.Codigo < 0 ? "No fue posible completar la operación." : reader.GetString(reader.GetOrdinal("Mensaje"));
-                    result.IdUsuario = idUsuario;
-                }
-            }
-            catch (Exception)
-            {
-                result.Codigo = -1;
-                throw;
-            }
-
-            return result;
-        }
+        public Task<User> DeactivateUserAsync(int idUsuario, int actorId) => ChangeRoleAsync(idUsuario, 4, actorId);
 
         private static UserResponseDto MapUser(SqlDataReader reader)
         {

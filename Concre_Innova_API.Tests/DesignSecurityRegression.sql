@@ -1,0 +1,38 @@
+-- Isolated fixture only; see SECURITY-DESIGN.md. Never run against application data.
+IF DB_NAME()<>'SecurityDesign20261210A' THROW 52999,'Only run in the isolated SecurityDesign20261210A fixture',1;
+SET NOCOUNT ON;
+SET XACT_ABORT ON;
+UPDATE dbo.Usuarios SET IdRol=1,Estado='Activo' WHERE IdUsuario IN(1,2);
+UPDATE dbo.Usuarios SET IdRol=3,Estado='Activo' WHERE IdUsuario=3;
+DELETE dbo.MensajesChat;
+UPDATE dbo.Chats SET Estado=CASE IdChat WHEN 1 THEN 'Abierto' WHEN 2 THEN 'Finalizado' ELSE 'Escalado' END,
+    CompartidaConSoporte=CASE WHEN IdChat=3 THEN 1 ELSE 0 END;
+EXEC dbo.SP_AdministrarRolUsuario @IdUsuario=3,@IdRol=2,@ActorId=1;
+IF NOT EXISTS(SELECT 1 FROM dbo.Usuarios WHERE IdUsuario=3 AND Correo='three@example.test' AND ContrasenaHash='client-hash' AND IdRol=2) THROW 52001,'Role failed or personal data changed',1;
+EXEC dbo.SP_AdministrarRolUsuario @IdUsuario=1,@IdRol=4,@ActorId=1;
+IF NOT EXISTS(SELECT 1 FROM dbo.Usuarios WHERE IdUsuario=1 AND IdRol=1 AND Estado='Activo') THROW 52002,'Self deactivation allowed',1;
+EXEC dbo.SP_AdministrarRolUsuario @IdUsuario=2,@IdRol=3,@ActorId=1;
+EXEC dbo.SP_AdministrarRolUsuario @IdUsuario=1,@IdRol=3,@ActorId=2;
+IF NOT EXISTS(SELECT 1 FROM dbo.Usuarios WHERE IdUsuario=1 AND IdRol=1 AND Estado='Activo') THROW 52003,'Demoted admin retained authority',1;
+IF (SELECT COUNT(*) FROM dbo.Usuarios WHERE IdRol=1 AND Estado='Activo')<>1 THROW 52004,'Last admin lost',1;
+IF EXISTS(SELECT 1 FROM dbo.Chats WHERE IdChat IN(1,2) AND CompartidaConSoporte<>0) THROW 52005,'Bot history shared in backfill',1;
+IF NOT EXISTS(SELECT 1 FROM dbo.Chats WHERE IdChat=3 AND CompartidaConSoporte=1) THROW 52006,'Support history missing',1;
+DECLARE @Messages TABLE(Codigo INT, Mensaje VARCHAR(100),IdMensaje INT);
+INSERT @Messages EXEC dbo.SP_RegistrarMensajeChat 1,'Soporte',N'Forbidden';
+IF EXISTS(SELECT 1 FROM @Messages WHERE Codigo=1) THROW 52007,'Support can write private bot conversation',1;
+DELETE @Messages;
+INSERT @Messages EXEC dbo.SP_RegistrarMensajeChat 3,'Soporte',N'Allowed';
+IF NOT EXISTS(SELECT 1 FROM @Messages WHERE Codigo=1) THROW 52008,'Support cannot reply after escalation',1;
+UPDATE dbo.Chats SET Estado='Finalizado' WHERE IdChat=3;
+DELETE @Messages;
+INSERT @Messages EXEC dbo.SP_RegistrarMensajeChat 3,'Soporte',N'Forbidden after closure';
+IF EXISTS(SELECT 1 FROM @Messages WHERE Codigo=1) THROW 52009,'Support can reply to closed conversation',1;
+DECLARE @Chats TABLE(IdChat INT,IdCliente INT,Cliente NVARCHAR(201),CorreoCliente VARCHAR(150),Estado VARCHAR(30),FechaInicio DATETIME,FechaCierre DATETIME,IdUsuarioSoporte INT,UltimoMensaje NVARCHAR(1000),FechaUltimoMensaje DATETIME,TotalMensajes INT,MensajesSinLeer INT);
+INSERT @Chats EXEC dbo.SP_ObtenerChatsAdmin;
+IF EXISTS(SELECT 1 FROM @Chats WHERE IdChat IN(1,2)) OR (SELECT COUNT(*) FROM @Chats)<>1 THROW 52010,'Admin list leaks private conversation',1;
+DECLARE @Summary TABLE(Activas INT,Escaladas INT,Finalizadas INT,Pendientes INT);
+INSERT @Summary EXEC dbo.SP_ObtenerResumenChatsAdmin;
+IF NOT EXISTS(SELECT 1 FROM @Summary WHERE Activas=0 AND Finalizadas=1) THROW 52011,'Summary includes private chats',1;
+EXEC dbo.SP_EscalarChatASoporte 1,N'Client requested support';
+IF NOT EXISTS(SELECT 1 FROM dbo.Chats WHERE IdChat=1 AND CompartidaConSoporte=1 AND Estado='Escalado') THROW 52012,'Explicit escalation not shared',1;
+PRINT 'PASS: role isolation, personal data preservation, self protection, revocation of admin authority, chat consent, closed writes, private lists and summary.';
